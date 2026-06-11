@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "next lint",
+    "deploy": "npx rimraf .next .firebase package-lock.json && firebase deploy --force && npm install"
   },
   "dependencies": {
     "firebase": "^12.14.0",
@@ -21,6 +22,9 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.7",
+    "firebase-admin": "^13.10.0",
+    "firebase-frameworks": "^0.4.2",
+    "firebase-functions": "^7.2.5",
     "typescript": "^5"
   }
 }
