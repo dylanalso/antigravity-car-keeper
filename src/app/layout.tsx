@@ -4,6 +4,8 @@ import Navigation from "@/components/Navigation";
 import CookieNotice from "@/components/CookieNotice";
 import { AuthProvider } from "@/context/AuthContext";
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: "Car Keeper",
   description: "Maintain and share your vehicle's history.",
