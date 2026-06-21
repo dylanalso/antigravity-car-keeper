@@ -12,6 +12,8 @@ import Link from 'next/link';
 import { use } from 'react';
 import { useRouter } from 'next/navigation';
 import QRCode from 'react-qr-code';
+import DatePicker from 'react-datepicker';
+import 'react-datepicker/dist/react-datepicker.css';
 
 export default function VehicleDetailPage({ params }: { params: Promise<{ vehicleId: string }> }) {
   const { user, loading: authLoading } = useAuth();
@@ -35,11 +37,17 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
   const [activeLogMenu, setActiveLogMenu] = useState<string | null>(null);
   const [editLogForm, setEditLogForm] = useState<Partial<MaintenanceLog>>({});
   const [updatingLog, setUpdatingLog] = useState(false);
-  const [newLog, setNewLog] = useState({
+  const [newLog, setNewLog] = useState<{
+    serviceType: string;
+    date: string;
+    mileage: number | string;
+    cost: number | string;
+    description: string;
+  }>({
     serviceType: '',
     date: new Date().toISOString().split('T')[0],
-    mileage: 0,
-    cost: 0,
+    mileage: '',
+    cost: '',
     description: ''
   });
 
@@ -49,11 +57,17 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
   const [activeFuelLogMenu, setActiveFuelLogMenu] = useState<string | null>(null);
   const [editFuelLogForm, setEditFuelLogForm] = useState<Partial<FuelLog>>({});
   const [updatingFuelLog, setUpdatingFuelLog] = useState(false);
-  const [newFuelLog, setNewFuelLog] = useState({
+  const [newFuelLog, setNewFuelLog] = useState<{
+    date: string;
+    odometer: number | string;
+    cost: number | string;
+    volume: number | string;
+    notes: string;
+  }>({
     date: new Date().toISOString().split('T')[0],
-    odometer: 0,
-    cost: 0,
-    volume: 0,
+    odometer: '',
+    cost: '',
+    volume: '',
     notes: ''
   });
 
@@ -65,6 +79,7 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
   const [profilePhoto, setProfilePhoto] = useState<File | null>(null);
   const [logPhotos, setLogPhotos] = useState<File[]>([]);
   const [showQrModal, setShowQrModal] = useState(false);
+  const [previewImageUrl, setPreviewImageUrl] = useState<string | null>(null);
   
   // Access Management State
   const [shareUsername, setShareUsername] = useState('');
@@ -385,7 +400,13 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
     
     setAddingFuelLog(true);
     try {
-      const addedLog = await addFuelLog(vehicleId, newFuelLog);
+      const fuelLogData = {
+        ...newFuelLog,
+        odometer: Number(newFuelLog.odometer) || 0,
+        cost: Number(newFuelLog.cost) || 0,
+        volume: Number(newFuelLog.volume) || 0,
+      };
+      const addedLog = await addFuelLog(vehicleId, fuelLogData as any);
       
       const updatedLogs = [addedLog, ...fuelLogs].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
       setFuelLogs(updatedLogs);
@@ -393,9 +414,9 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
       
       setNewFuelLog({
         date: new Date().toISOString().split('T')[0],
-        odometer: 0,
-        cost: 0,
-        volume: 0,
+        odometer: '',
+        cost: '',
+        volume: '',
         notes: ''
       });
       setIsAddingFuel(false);
@@ -422,6 +443,8 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
 
       const logData = {
         ...newLog,
+        mileage: Number(newLog.mileage) || 0,
+        cost: Number(newLog.cost) || 0,
         photoUrls
       };
       
@@ -434,7 +457,7 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
       setLogs(updatedLogs);
       setIsAdding(false);
       setLogPhotos([]);
-      setNewLog({ ...newLog, serviceType: '', description: '', cost: 0 }); // reset form
+      setNewLog({ ...newLog, serviceType: '', description: '', cost: '', mileage: '' }); // reset form
     } catch (error) {
       console.error("Error adding log:", error);
       alert("Failed to add log.");
@@ -694,10 +717,18 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
               <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
                 <button className="btn-secondary" onClick={() => setShowQrModal(true)} style={{ padding: 'var(--space-2) var(--space-4)', fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="3" y="3" width="7" height="7"></rect>
-                    <rect x="14" y="3" width="7" height="7"></rect>
-                    <rect x="14" y="14" width="7" height="7"></rect>
-                    <rect x="3" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="3" width="5" height="5" rx="1" ry="1"></rect>
+                    <rect x="16" y="3" width="5" height="5" rx="1" ry="1"></rect>
+                    <rect x="3" y="16" width="5" height="5" rx="1" ry="1"></rect>
+                    <path d="M21 16h-3a2 2 0 0 0-2 2v3"></path>
+                    <path d="M21 21v.01"></path>
+                    <path d="M12 7v3a2 2 0 0 1-2 2H7"></path>
+                    <path d="M3 12h.01"></path>
+                    <path d="M12 3h.01"></path>
+                    <path d="M12 16v.01"></path>
+                    <path d="M16 12h1"></path>
+                    <path d="M21 12v.01"></path>
+                    <path d="M12 21v-1"></path>
                   </svg>
                   <span className="hide-on-mobile">QR Code</span>
                 </button>
@@ -804,7 +835,7 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4)', marginBottom: 'var(--space-4)' }}>
               <div>
                 <label className="input-label">Date</label>
-                <input type="date" required className="input-field" value={newLog.date} onChange={e => setNewLog({...newLog, date: e.target.value})} />
+                <DatePicker selected={newLog.date ? new Date(newLog.date + 'T12:00:00') : null} onChange={(date: Date | null) => date && setNewLog({...newLog, date: date.toISOString().split('T')[0]})} required className="input-field" dateFormat="yyyy-MM-dd" />
               </div>
               <div>
                 <label className="input-label">Service Type</label>
@@ -815,11 +846,11 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4)', marginBottom: 'var(--space-4)' }}>
               <div>
                 <label className="input-label">Mileage</label>
-                <input type="number" required className="input-field" value={newLog.mileage} onChange={e => setNewLog({...newLog, mileage: parseInt(e.target.value) || 0})} />
+                <input type="number" required className="input-field" value={newLog.mileage} onChange={e => setNewLog({...newLog, mileage: e.target.value})} />
               </div>
               <div>
                 <label className="input-label">Cost ($)</label>
-                <input type="number" step="0.01" className="input-field" value={newLog.cost} onChange={e => setNewLog({...newLog, cost: parseFloat(e.target.value) || 0})} />
+                <input type="number" step="0.01" className="input-field" value={newLog.cost} onChange={e => setNewLog({...newLog, cost: e.target.value})} />
               </div>
             </div>
 
@@ -868,7 +899,7 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4)', marginBottom: 'var(--space-4)' }}>
                     <div>
                       <label className="input-label">Date</label>
-                      <input type="date" required className="input-field" value={editLogForm.date || ''} onChange={e => setEditLogForm({...editLogForm, date: e.target.value})} />
+                      <DatePicker selected={editLogForm.date ? new Date(editLogForm.date + 'T12:00:00') : null} onChange={(date: Date | null) => date && setEditLogForm({...editLogForm, date: date.toISOString().split('T')[0]})} required className="input-field" dateFormat="yyyy-MM-dd" />
                     </div>
                     <div>
                       <label className="input-label">Service Type</label>
@@ -878,11 +909,11 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4)', marginBottom: 'var(--space-4)' }}>
                     <div>
                       <label className="input-label">Mileage</label>
-                      <input type="number" required className="input-field" value={editLogForm.mileage || 0} onChange={e => setEditLogForm({...editLogForm, mileage: parseInt(e.target.value) || 0})} />
+                      <input type="number" required className="input-field" value={editLogForm.mileage ?? ''} onChange={e => setEditLogForm({...editLogForm, mileage: e.target.value === '' ? '' : Number(e.target.value)} as any)} />
                     </div>
                     <div>
                       <label className="input-label">Cost ($)</label>
-                      <input type="number" step="0.01" className="input-field" value={editLogForm.cost || 0} onChange={e => setEditLogForm({...editLogForm, cost: parseFloat(e.target.value) || 0})} />
+                      <input type="number" step="0.01" className="input-field" value={editLogForm.cost ?? ''} onChange={e => setEditLogForm({...editLogForm, cost: e.target.value === '' ? '' : Number(e.target.value)} as any)} />
                     </div>
                   </div>
                   <div style={{ marginBottom: 'var(--space-4)' }}>
@@ -901,7 +932,7 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
                   <div className="flex-between" style={{ marginBottom: 'var(--space-2)' }}>
                     <h3 style={{ margin: 0, fontSize: '1.25rem' }}>{log.serviceType}</h3>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-4)' }}>
-                      <span style={{ fontWeight: 600, color: 'var(--text-muted)' }}>{new Date(log.date).toLocaleDateString()}</span>
+                      <span style={{ fontWeight: 600, color: 'var(--text-muted)' }}>{new Date(log.date + 'T12:00:00').toLocaleDateString()}</span>
                       {isOwner && (
                         <div style={{ position: 'relative' }}>
                           <button 
@@ -933,7 +964,7 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
                   {log.photoUrls && log.photoUrls.length > 0 && (
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))', gap: 'var(--space-2)', marginTop: 'var(--space-2)' }}>
                       {log.photoUrls.map((url, i) => (
-                        <div key={i} style={{ aspectRatio: '1', borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
+                        <div key={i} onClick={() => setPreviewImageUrl(url)} style={{ aspectRatio: '1', borderRadius: 'var(--radius-md)', overflow: 'hidden', cursor: 'zoom-in' }}>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={url} alt="Log photo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                         </div>
@@ -966,22 +997,22 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4)', marginBottom: 'var(--space-4)' }}>
                   <div>
                     <label className="input-label">Date</label>
-                    <input type="date" required className="input-field" value={newFuelLog.date} onChange={e => setNewFuelLog({...newFuelLog, date: e.target.value})} />
+                    <DatePicker selected={newFuelLog.date ? new Date(newFuelLog.date + 'T12:00:00') : null} onChange={(date: Date | null) => date && setNewFuelLog({...newFuelLog, date: date.toISOString().split('T')[0]})} required className="input-field" dateFormat="yyyy-MM-dd" />
                   </div>
                   <div>
                     <label className="input-label">Odometer</label>
-                    <input type="number" required className="input-field" value={newFuelLog.odometer} onChange={e => setNewFuelLog({...newFuelLog, odometer: parseInt(e.target.value) || 0})} />
+                    <input type="number" required className="input-field" value={newFuelLog.odometer} onChange={e => setNewFuelLog({...newFuelLog, odometer: e.target.value})} />
                   </div>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4)', marginBottom: 'var(--space-4)' }}>
                   <div>
                     <label className="input-label">Volume ({measurementSystem === 'metric' ? 'Liters' : 'Gallons'})</label>
-                    <input type="number" step="0.01" required className="input-field" value={newFuelLog.volume} onChange={e => setNewFuelLog({...newFuelLog, volume: parseFloat(e.target.value) || 0})} />
+                    <input type="number" step="0.01" required className="input-field" value={newFuelLog.volume} onChange={e => setNewFuelLog({...newFuelLog, volume: e.target.value})} />
                   </div>
                   <div>
                     <label className="input-label">Cost ($)</label>
-                    <input type="number" step="0.01" required className="input-field" value={newFuelLog.cost} onChange={e => setNewFuelLog({...newFuelLog, cost: parseFloat(e.target.value) || 0})} />
+                    <input type="number" step="0.01" required className="input-field" value={newFuelLog.cost} onChange={e => setNewFuelLog({...newFuelLog, cost: e.target.value})} />
                   </div>
                 </div>
 
@@ -1011,21 +1042,21 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4)', marginBottom: 'var(--space-4)' }}>
                       <div>
                         <label className="input-label">Date</label>
-                        <input type="date" required className="input-field" value={editFuelLogForm.date || ''} onChange={e => setEditFuelLogForm({...editFuelLogForm, date: e.target.value})} />
+                        <DatePicker selected={editFuelLogForm.date ? new Date(editFuelLogForm.date + 'T12:00:00') : null} onChange={(date: Date | null) => date && setEditFuelLogForm({...editFuelLogForm, date: date.toISOString().split('T')[0]})} required className="input-field" dateFormat="yyyy-MM-dd" />
                       </div>
                       <div>
                         <label className="input-label">Odometer</label>
-                        <input type="number" required className="input-field" value={editFuelLogForm.odometer || 0} onChange={e => setEditFuelLogForm({...editFuelLogForm, odometer: parseInt(e.target.value) || 0})} />
+                        <input type="number" required className="input-field" value={editFuelLogForm.odometer ?? ''} onChange={e => setEditFuelLogForm({...editFuelLogForm, odometer: e.target.value === '' ? '' : Number(e.target.value)} as any)} />
                       </div>
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4)', marginBottom: 'var(--space-4)' }}>
                       <div>
                         <label className="input-label">Volume ({measurementSystem === 'metric' ? 'Liters' : 'Gallons'})</label>
-                        <input type="number" step="0.01" required className="input-field" value={editFuelLogForm.volume || 0} onChange={e => setEditFuelLogForm({...editFuelLogForm, volume: parseFloat(e.target.value) || 0})} />
+                        <input type="number" step="0.01" required className="input-field" value={editFuelLogForm.volume ?? ''} onChange={e => setEditFuelLogForm({...editFuelLogForm, volume: e.target.value === '' ? '' : Number(e.target.value)} as any)} />
                       </div>
                       <div>
                         <label className="input-label">Cost ($)</label>
-                        <input type="number" step="0.01" required className="input-field" value={editFuelLogForm.cost || 0} onChange={e => setEditFuelLogForm({...editFuelLogForm, cost: parseFloat(e.target.value) || 0})} />
+                        <input type="number" step="0.01" required className="input-field" value={editFuelLogForm.cost ?? ''} onChange={e => setEditFuelLogForm({...editFuelLogForm, cost: e.target.value === '' ? '' : Number(e.target.value)} as any)} />
                       </div>
                     </div>
                     <div style={{ marginBottom: 'var(--space-4)' }}>
@@ -1042,7 +1073,7 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
                     <div className="flex-between" style={{ marginBottom: 'var(--space-2)' }}>
                       <div style={{ display: 'flex', gap: 'var(--space-4)', alignItems: 'baseline' }}>
                         <h3 style={{ margin: 0, fontSize: '1.25rem' }}>{log.volume.toFixed(2)} {measurementSystem === 'metric' ? 'L' : 'gal'}</h3>
-                        <span style={{ fontWeight: 600, color: 'var(--text-muted)' }}>{new Date(log.date).toLocaleDateString()}</span>
+                        <span style={{ fontWeight: 600, color: 'var(--text-muted)' }}>{new Date(log.date + 'T12:00:00').toLocaleDateString()}</span>
                       </div>
                       {isOwner && (
                         <div style={{ position: 'relative' }}>
@@ -1152,7 +1183,7 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
       {showQrModal && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <div className="glass-panel animate-fade-in" style={{ background: 'var(--bg-primary)', padding: 'var(--space-6)', borderRadius: 'var(--radius-lg)', display: 'flex', flexDirection: 'column', alignItems: 'center', maxWidth: '90vw', position: 'relative' }}>
-            <button onClick={() => setShowQrModal(false)} className="hide-on-mobile" style={{ position: 'absolute', top: 'var(--space-4)', right: 'var(--space-4)', background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: 'var(--text-muted)' }}>
+            <button onClick={() => setShowQrModal(false)} style={{ position: 'absolute', top: 'var(--space-4)', right: 'var(--space-4)', background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: 'var(--text-muted)' }}>
               &times;
             </button>
             <h2 style={{ marginBottom: 'var(--space-2)', textAlign: 'center' }}>{vehicle.name || `${vehicle.year} ${vehicle.make} ${vehicle.model}`}</h2>
@@ -1189,6 +1220,17 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Image Preview Modal */}
+      {previewImageUrl && (
+        <div 
+          style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', zIndex: 10000, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'zoom-out' }}
+          onClick={() => setPreviewImageUrl(null)}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={previewImageUrl} alt="Preview" style={{ maxWidth: '90%', maxHeight: '90%', objectFit: 'contain', borderRadius: 'var(--radius-lg)' }} />
         </div>
       )}
     </div>

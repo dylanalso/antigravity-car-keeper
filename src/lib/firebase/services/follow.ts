@@ -29,6 +29,16 @@ export const followUser = async (currentUid: string, targetUid: string) => {
   const targetUserRef = doc(db, 'users', targetUid);
   batch.update(targetUserRef, { followersCount: increment(1) });
 
+  // 5. Create Notification
+  const notificationRef = doc(db, `users/${targetUid}/notifications`, `follow_${currentUid}`);
+  batch.set(notificationRef, {
+    recipientUid: targetUid,
+    senderUid: currentUid,
+    type: 'follow',
+    read: false,
+    createdAt: new Date()
+  });
+
   await batch.commit();
 };
 

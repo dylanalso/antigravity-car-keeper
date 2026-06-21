@@ -107,7 +107,7 @@ export const toggleLike = async (postId: string, userId: string): Promise<boolea
   const likeRef = doc(db, `posts/${postId}/likes`, userId);
   const postRef = doc(db, 'posts', postId);
   
-  const likeSnap = await getDoc(likeRef);
+  const [likeSnap, postSnap] = await Promise.all([getDoc(likeRef), getDoc(postRef)]);
   const batch = writeBatch(db);
   
   let isLiked = false;
@@ -122,6 +122,22 @@ export const toggleLike = async (postId: string, userId: string): Promise<boolea
     batch.set(likeRef, { createdAt: new Date() });
     batch.update(postRef, { likesCount: increment(1) });
     isLiked = true;
+    
+    // Notification
+    if (postSnap.exists()) {
+      const postData = postSnap.data();
+      if (postData.authorUid !== userId) {
+        const notifRef = doc(db, `users/${postData.authorUid}/notifications`, `like_${postId}_${userId}`);
+        batch.set(notifRef, {
+          recipientUid: postData.authorUid,
+          senderUid: userId,
+          type: 'like',
+          postId,
+          read: false,
+          createdAt: new Date()
+        });
+      }
+    }
   }
   
   await batch.commit();
@@ -142,6 +158,7 @@ export const addComment = async (postId: string, authorUid: string, content: str
   const commentsRef = collection(db, `posts/${postId}/comments`);
   const postRef = doc(db, 'posts', postId);
   
+  const postSnap = await getDoc(postRef);
   const batch = writeBatch(db);
   
   const newCommentRef = doc(commentsRef);
@@ -154,6 +171,21 @@ export const addComment = async (postId: string, authorUid: string, content: str
   
   batch.set(newCommentRef, commentData);
   batch.update(postRef, { commentsCount: increment(1) });
+  
+  if (postSnap.exists()) {
+    const postData = postSnap.data();
+    if (postData.authorUid !== authorUid) {
+      const notifRef = doc(db, `users/${postData.authorUid}/notifications`, `comment_${newCommentRef.id}`);
+      batch.set(notifRef, {
+        recipientUid: postData.authorUid,
+        senderUid: authorUid,
+        type: 'comment',
+        postId,
+        read: false,
+        createdAt: new Date()
+      });
+    }
+  }
   
   await batch.commit();
   return { id: newCommentRef.id, ...commentData } as Comment;
@@ -260,12 +292,29 @@ export const repostPost = async (originalPostId: string, authorUid: string, cont
     savesCount: 0
   };
   
+  const originalPostRef = doc(db, 'posts', originalPostId);
+  const originalPostSnap = await getDoc(originalPostRef);
+  
   const batch = writeBatch(db);
   const newPostRef = doc(collection(db, 'posts'));
-  const originalPostRef = doc(db, 'posts', originalPostId);
   
   batch.set(newPostRef, postData);
   batch.update(originalPostRef, { repostsCount: increment(1) });
+  
+  if (originalPostSnap.exists()) {
+    const originalData = originalPostSnap.data();
+    if (originalData.authorUid !== authorUid) {
+      const notifRef = doc(db, `users/${originalData.authorUid}/notifications`, `repost_${originalPostId}_${authorUid}`);
+      batch.set(notifRef, {
+        recipientUid: originalData.authorUid,
+        senderUid: authorUid,
+        type: 'repost',
+        postId: originalPostId,
+        read: false,
+        createdAt: new Date()
+      });
+    }
+  }
   
   await batch.commit();
   return newPostRef.id;

@@ -11,9 +11,11 @@ export default function Home() {
       </p>
 
       <div className="animate-fade-in flex-center" style={{ gap: 'var(--space-4)', animationDelay: '0.2s' }}>
-        <button className="btn-primary" style={{ padding: 'var(--space-4) var(--space-6)', fontSize: '1.125rem' }}>
-          Get Started
-        </button>
+        <Link href="/garage">
+          <button className="btn-primary" style={{ padding: 'var(--space-4) var(--space-6)', fontSize: '1.125rem' }}>
+            Get Started
+          </button>
+        </Link>
         <Link href="/explore">
           <button className="btn-secondary" style={{ padding: 'var(--space-4) var(--space-6)', fontSize: '1.125rem' }}>
             Explore Community

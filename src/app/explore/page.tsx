@@ -5,6 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import { searchUsers, UserProfile } from '@/lib/firebase/services/user';
 import { getExplorePosts, Post } from '@/lib/firebase/services/post';
 import { searchVehicles, Vehicle } from '@/lib/firebase/services/vehicle';
+import { followUser, unfollowUser, getFollowing } from '@/lib/firebase/services/follow';
 import PostCard from '@/components/PostCard';
 import Link from 'next/link';
 
@@ -18,6 +19,8 @@ export default function ExplorePage() {
   
   const [posts, setPosts] = useState<Post[]>([]);
   const [loadingPosts, setLoadingPosts] = useState(true);
+  const [followingSet, setFollowingSet] = useState<Set<string>>(new Set());
+  const [followLoading, setFollowLoading] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     if (!authLoading) {
@@ -25,8 +28,40 @@ export default function ExplorePage() {
         setPosts(data);
         setLoadingPosts(false);
       });
+      if (user) {
+        getFollowing(user.uid).then(following => {
+          setFollowingSet(new Set(following));
+        });
+      }
     }
-  }, [authLoading]);
+  }, [authLoading, user]);
+
+  const handleFollowToggle = async (targetUid: string) => {
+    if (!user) return;
+    
+    setFollowLoading(prev => ({ ...prev, [targetUid]: true }));
+    try {
+      const isCurrentlyFollowing = followingSet.has(targetUid);
+      if (isCurrentlyFollowing) {
+        await unfollowUser(user.uid, targetUid);
+        setFollowingSet(prev => {
+          const next = new Set(prev);
+          next.delete(targetUid);
+          return next;
+        });
+      } else {
+        await followUser(user.uid, targetUid);
+        setFollowingSet(prev => {
+          const next = new Set(prev);
+          next.add(targetUid);
+          return next;
+        });
+      }
+    } catch (error) {
+      console.error("Error toggling follow:", error);
+    }
+    setFollowLoading(prev => ({ ...prev, [targetUid]: false }));
+  };
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -117,7 +152,16 @@ export default function ExplorePage() {
                   </div>
                   
                   <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
-                    <button className="btn-secondary" style={{ padding: 'var(--space-2) var(--space-4)' }}>Follow</button>
+                    {user && (
+                      <button 
+                        className="btn-secondary" 
+                        style={{ padding: 'var(--space-2) var(--space-4)' }}
+                        onClick={() => handleFollowToggle(profile.uid)}
+                        disabled={followLoading[profile.uid]}
+                      >
+                        {followLoading[profile.uid] ? '...' : (followingSet.has(profile.uid) ? 'Following' : 'Follow')}
+                      </button>
+                    )}
                     <Link href={`/profile/${profile.uid}`}>
                       <button className="btn-primary" style={{ padding: 'var(--space-2) var(--space-4)' }}>View</button>
                     </Link>

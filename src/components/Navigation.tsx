@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { getUnreadCount } from '@/lib/firebase/services/notification';
 
 export default function Navigation() {
   const { user, signInWithGoogle, logout } = useAuth();
@@ -10,12 +11,30 @@ export default function Navigation() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  useEffect(() => {
+    if (user) {
+      getUnreadCount(user.uid).then(setUnreadCount);
+    } else {
+      setUnreadCount(0);
+    }
+  }, [user]);
+
   const NavLinks = () => (
     <>
       <Link href="/feed" onClick={() => setMobileMenuOpen(false)} style={{ fontWeight: 500, color: 'var(--text-secondary)' }}>Feed</Link>
       <Link href="/explore" onClick={() => setMobileMenuOpen(false)} style={{ fontWeight: 500, color: 'var(--text-secondary)' }}>Explore</Link>
       <Link href="/stats" onClick={() => setMobileMenuOpen(false)} style={{ fontWeight: 500, color: 'var(--text-secondary)' }}>Stats</Link>
       <Link href="/garage" onClick={() => setMobileMenuOpen(false)} style={{ fontWeight: 500, color: 'var(--text-secondary)' }}>My Garage</Link>
+      <Link href="/notifications" onClick={() => setMobileMenuOpen(false)} style={{ fontWeight: 500, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+        Notifications
+        {unreadCount > 0 && (
+          <span style={{ background: 'var(--accent-color)', color: '#fff', fontSize: '0.7rem', padding: '2px 6px', borderRadius: '10px', fontWeight: 'bold' }}>
+            {unreadCount > 99 ? '99+' : unreadCount}
+          </span>
+        )}
+      </Link>
     </>
   );
 
