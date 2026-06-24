@@ -1,5 +1,6 @@
 import { collection, doc, getDoc, getDocs, query, updateDoc, where, addDoc, deleteDoc } from 'firebase/firestore';
 import { db } from '../config';
+import { createFeedPost } from './feed';
 
 export interface Vehicle {
   id?: string;
@@ -44,6 +45,16 @@ export interface Vehicle {
 export const addVehicle = async (vehicleData: Omit<Vehicle, 'id'>) => {
   const vehiclesRef = collection(db, 'vehicles');
   const docRef = await addDoc(vehiclesRef, vehicleData);
+  
+  if (vehicleData.isPublic) {
+    await createFeedPost({
+      ownerUid: vehicleData.ownerUid,
+      type: 'VEHICLE_ADDED',
+      vehicleId: docRef.id,
+      vehicleName: `${vehicleData.year} ${vehicleData.make} ${vehicleData.model}`
+    });
+  }
+  
   return docRef.id;
 };
 

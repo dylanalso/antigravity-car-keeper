@@ -195,7 +195,7 @@ export default function ProfilePage() {
   return (
     <div style={{ maxWidth: '800px', margin: '0 auto', padding: 'var(--space-6) 0' }}>
       <div className="glass-panel animate-fade-in" style={{ marginBottom: 'var(--space-8)' }}>
-        <div className="flex-between" style={{ alignItems: 'flex-start', marginBottom: 'var(--space-6)' }}>
+        <div className="flex-between" style={{ alignItems: 'flex-start', marginBottom: 'var(--space-6)', flexWrap: 'wrap', gap: 'var(--space-4)' }}>
           <div style={{ display: 'flex', gap: 'var(--space-5)', alignItems: 'center' }}>
             <div style={{ position: 'relative' }}>
               {profile.photoURL ? (
@@ -268,7 +268,7 @@ export default function ProfilePage() {
           </div>
         )}
 
-        <div style={{ display: 'flex', gap: 'var(--space-6)', marginBottom: 'var(--space-6)', borderTop: '1px solid var(--border-light)', borderBottom: '1px solid var(--border-light)', padding: 'var(--space-4) 0' }}>
+        <div className="profile-stats-grid">
           <div style={{ cursor: 'pointer' }} onClick={() => setFollowModalType('followers')}>
             <span style={{ fontSize: '1.5rem', fontWeight: 'bold', color: 'var(--text-primary)' }}>{profile.followersCount || 0}</span>
             <span style={{ color: 'var(--text-muted)', marginLeft: 'var(--space-2)' }}>Followers</span>
@@ -403,7 +403,7 @@ export default function ProfilePage() {
                 />
                 <div className="flex-between">
                   <div>
-                    <label className="btn-secondary" style={{ display: 'inline-block', cursor: 'pointer', padding: '0.4rem 1rem' }}>
+                    <label className="btn-secondary" style={{ display: 'inline-block', cursor: 'pointer' }}>
                       <input 
                         type="file" 
                         accept="image/*,video/*" 
@@ -415,7 +415,7 @@ export default function ProfilePage() {
                           }
                         }}
                       />
-                      📎 Add Media {newPostMedia.length > 0 && `(${newPostMedia.length})`}
+                      Add Media {newPostMedia.length > 0 && `(${newPostMedia.length})`}
                     </label>
                   </div>
                   <button type="submit" className="btn-primary" disabled={isPosting || (!newPostContent.trim() && newPostMedia.length === 0)}>

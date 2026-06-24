@@ -1,6 +1,7 @@
-import { collection, doc, getDocs, query, where, addDoc, updateDoc, deleteDoc } from 'firebase/firestore';
+import { collection, doc, getDocs, query, where, addDoc, updateDoc, deleteDoc, getDoc } from 'firebase/firestore';
 import { db } from '../config';
-import { recalculateVehicleStats } from './vehicle';
+import { recalculateVehicleStats, Vehicle } from './vehicle';
+import { createFeedPost } from './feed';
 
 export interface MaintenanceLog {
   id?: string;
@@ -23,6 +24,28 @@ export const addMaintenanceLog = async (vehicleId: string, logData: Omit<Mainten
   };
   const docRef = await addDoc(logsRef, newLog);
   await recalculateVehicleStats(vehicleId);
+  
+  // Create feed post if vehicle is public
+  const vehicleRef = doc(db, 'vehicles', vehicleId);
+  const vehicleSnap = await getDoc(vehicleRef);
+  if (vehicleSnap.exists()) {
+    const vehicle = vehicleSnap.data() as Vehicle;
+    if (vehicle.isPublic) {
+      await createFeedPost({
+        ownerUid: vehicle.ownerUid,
+        type: 'MAINTENANCE_ADDED',
+        vehicleId: vehicleId,
+        vehicleName: `${vehicle.year} ${vehicle.make} ${vehicle.model}`,
+        referenceId: docRef.id,
+        details: {
+          title: logData.serviceType,
+          description: logData.description,
+          cost: logData.cost
+        }
+      });
+    }
+  }
+
   return { id: docRef.id, ...newLog } as MaintenanceLog;
 };
 

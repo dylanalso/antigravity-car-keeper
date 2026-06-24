@@ -74,6 +74,7 @@ a:hover {
 
 button {
   font-family: var(--font-sans);
+  font-size: inherit;
   cursor: pointer;
   border: none;
   outline: none;
@@ -226,3 +227,19 @@ p {
   width: 100%;
 }
 
+.profile-stats-grid {
+  display: flex;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  padding: var(--space-4) 0;
+}
+
+@media (max-width: 768px) {
+  .profile-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+}

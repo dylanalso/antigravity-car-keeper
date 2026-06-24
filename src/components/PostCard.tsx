@@ -374,7 +374,7 @@ export default function PostCard({ post, onDelete }: PostCardProps) {
               </div>
             )}
             
-            <label className="btn-secondary" style={{ display: 'inline-block', cursor: 'pointer', padding: '0.3rem 0.8rem', fontSize: '0.875rem' }}>
+            <label className="btn-secondary" style={{ display: 'inline-block', cursor: 'pointer' }}>
               <input 
                 type="file" 
                 accept="image/*,video/*" 
@@ -388,7 +388,7 @@ export default function PostCard({ post, onDelete }: PostCardProps) {
                   }
                 }}
               />
-              📎 Add Media
+              Add Media
             </label>
           </div>
 

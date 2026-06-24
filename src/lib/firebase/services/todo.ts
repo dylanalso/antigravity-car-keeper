@@ -1,5 +1,7 @@
-import { collection, doc, getDocs, query, where, addDoc, updateDoc, deleteDoc } from 'firebase/firestore';
+import { collection, doc, getDocs, query, where, addDoc, updateDoc, deleteDoc, getDoc } from 'firebase/firestore';
 import { db } from '../config';
+import { createFeedPost } from './feed';
+import { Vehicle } from './vehicle';
 
 export interface Todo {
   id?: string;
@@ -18,6 +20,26 @@ export const addTodo = async (vehicleId: string, task: string) => {
     createdAt: new Date().toISOString()
   };
   const docRef = await addDoc(todosRef, newTodo);
+  
+  // Create feed post if vehicle is public
+  const vehicleRef = doc(db, 'vehicles', vehicleId);
+  const vehicleSnap = await getDoc(vehicleRef);
+  if (vehicleSnap.exists()) {
+    const vehicle = vehicleSnap.data() as Vehicle;
+    if (vehicle.isPublic) {
+      await createFeedPost({
+        ownerUid: vehicle.ownerUid,
+        type: 'TODO_ADDED',
+        vehicleId: vehicleId,
+        vehicleName: `${vehicle.year} ${vehicle.make} ${vehicle.model}`,
+        referenceId: docRef.id,
+        details: {
+          title: task
+        }
+      });
+    }
+  }
+
   return { id: docRef.id, ...newTodo } as Todo;
 };
 
