@@ -1,0 +1,339 @@
+[debug] [2026-06-26T19:20:21.757Z] ----------------------------------------------------------------------
+[debug] [2026-06-26T19:20:21.758Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\dylan\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy
+[debug] [2026-06-26T19:20:21.758Z] CLI Version:   15.19.1
+[debug] [2026-06-26T19:20:21.759Z] Platform:      win32
+[debug] [2026-06-26T19:20:21.759Z] Node Version:  v24.13.0
+[debug] [2026-06-26T19:20:21.759Z] Time:          Fri Jun 26 2026 14:20:21 GMT-0500 (Central Daylight Time)
+[debug] [2026-06-26T19:20:21.759Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-06-26T19:20:21.760Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2026-06-26T19:20:24.790Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-06-26T19:20:24.790Z] > authorizing via signed-in user (dylanalso@gmail.com)
+[debug] [2026-06-26T19:20:24.790Z] [iam] checking project car-keeper-db for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-06-26T19:20:24.790Z] Checked if tokens are valid: false, expires at: 1782076357960
+[debug] [2026-06-26T19:20:24.791Z] Checked if tokens are valid: false, expires at: 1782076357960
+[debug] [2026-06-26T19:20:24.791Z] > refreshing access token with scopes: []
+[debug] [2026-06-26T19:20:24.791Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-06-26T19:20:24.792Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-06-26T19:20:24.884Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-06-26T19:20:24.884Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-06-26T19:20:24.889Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db:testIamPermissions [none]
+[debug] [2026-06-26T19:20:24.889Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db:testIamPermissions  x-goog-user-project=car-keeper-db
+[debug] [2026-06-26T19:20:24.889Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-06-26T19:20:24.986Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2026-06-26T19:20:24.986Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[debug] [2026-06-26T19:20:25.069Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db:testIamPermissions 200
+[debug] [2026-06-26T19:20:25.069Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-06-26T19:20:25.069Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:20:25.069Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:20:25.069Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/car-keeper-db [none]
+[debug] [2026-06-26T19:20:25.326Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/car-keeper-db 200
+[debug] [2026-06-26T19:20:25.326Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/car-keeper-db {"projectId":"car-keeper-db","projectNumber":"350765424150","displayName":"Car-Keeper-db","name":"projects/car-keeper-db","resources":{"hostingSite":"car-keeper-db"},"state":"ACTIVE","etag":"1_dbe58cff-87e0-4a7b-8690-3d6ea948eeab"}
+[debug] [2026-06-26T19:20:26.766Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:20:26.767Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:20:26.767Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/car-keeper-db/sites pageToken=&pageSize=10
+[debug] [2026-06-26T19:20:27.369Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/car-keeper-db/sites 200
+[debug] [2026-06-26T19:20:27.369Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/car-keeper-db/sites {"sites":[{"name":"projects/car-keeper-db/sites/car-keeper-db","defaultUrl":"https://car-keeper-db.web.app","appId":"1:350765424150:web:c0f462df1ba56976615f37","type":"DEFAULT_SITE"}]}
+[debug] [2026-06-26T19:20:27.370Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:20:27.370Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:20:27.370Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/-/webApps/1:350765424150:web:c0f462df1ba56976615f37/config [none]
+[debug] [2026-06-26T19:20:27.809Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/-/webApps/1:350765424150:web:c0f462df1ba56976615f37/config 200
+[debug] [2026-06-26T19:20:27.809Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/-/webApps/1:350765424150:web:c0f462df1ba56976615f37/config {"projectId":"car-keeper-db","appId":"1:350765424150:web:c0f462df1ba56976615f37","storageBucket":"car-keeper-db.firebasestorage.app","apiKey":"AIzaSyBVeUSH4UvOpnIPTkTzux_eAK5LCSqOu38","authDomain":"car-keeper-db.firebaseapp.com","messagingSenderId":"350765424150","measurementId":"G-B3PFLXGW5L","projectNumber":"350765424150","version":"2"}
+[info] 
+   Thank you for trying our early preview of Next.js support on Firebase Hosting.
+   During the preview, support is best-effort and breaking changes can be expected. Proceed with caution.
+   The integration is known to work with Next.js version 12 - 16.0. You may encounter errors.
+
+   Documentation: https://firebase.google.com/docs/hosting/frameworks/nextjs
+   File a bug: https://github.com/firebase/firebase-tools/issues/new?template=bug_report.md
+   Submit a feature request: https://github.com/firebase/firebase-tools/issues/new?template=feature_request.md
+
+   We'd love to learn from you. Express your interest in helping us shape the future of Firebase Hosting: https://goo.gle/41enW5X
+
+[debug] [2026-06-26T19:20:31.269Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:20:31.270Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:20:31.270Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/car-keeper-db/sites/car-keeper-db [none]
+[debug] [2026-06-26T19:20:31.700Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/car-keeper-db/sites/car-keeper-db 200
+[debug] [2026-06-26T19:20:31.700Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/car-keeper-db/sites/car-keeper-db {"name":"projects/car-keeper-db/sites/car-keeper-db","defaultUrl":"https://car-keeper-db.web.app","appId":"1:350765424150:web:c0f462df1ba56976615f37","type":"DEFAULT_SITE"}
+[info] ▲ Next.js 16.2.7 (Turbopack)
+
+[info] - Environments: .env.local
+
+
+[info]   Creating an optimized production build ...
+
+[info] ✓ Compiled successfully in 1634ms
+
+[info]   Running TypeScript ...
+
+[info]   Finished TypeScript in 2.5s ...
+
+[info]   Collecting page data using 17 workers ...
+
+[info]   Generating static pages using 17 workers (0/2) ...
+
+[info] ✓ Generating static pages using 17 workers (2/2) in 300ms
+
+[info]   Finalizing page optimization ...
+
+[info] 
+
+[info] Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /explore
+├ ƒ /feed
+├ ƒ /garage
+├ ƒ /garage/[vehicleId]
+├ ○ /icon.svg
+├ ƒ /messages
+├ ƒ /messages/[conversationId]
+├ ƒ /notifications
+├ ƒ /post/[id]
+├ ƒ /profile
+├ ƒ /profile/[uid]
+├ ƒ /settings
+└ ƒ /stats
+
+
+[info] 
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+[info] Building a Cloud Function to run this application. This is needed due to:
+[info]  • non-static component /_not-found/page
+[info]  • non-static component /explore/page
+[info]  • non-static component /feed/page
+[info]  • non-static component /garage/[vehicleId]/page
+[info]  • non-static component /garage/page
+[debug] [2026-06-26T19:20:39.056Z]  • non-static component /messages/[conversationId]/page
+[debug] [2026-06-26T19:20:39.056Z]  • non-static component /messages/page
+[debug] [2026-06-26T19:20:39.056Z]  • non-static component /notifications/page
+[debug] [2026-06-26T19:20:39.056Z]  • non-static component /page
+[debug] [2026-06-26T19:20:39.056Z]  • non-static component /post/[id]/page
+[debug] [2026-06-26T19:20:39.056Z]  • non-static component /profile/[uid]/page
+[debug] [2026-06-26T19:20:39.056Z]  • non-static component /profile/page
+[debug] [2026-06-26T19:20:39.056Z]  • non-static component /settings/page
+[debug] [2026-06-26T19:20:39.056Z]  • non-static component /stats/page
+[info]  • and 9 other reasons, use --debug to see more
+[info] 
+[debug] [2026-06-26T19:20:45.434Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:20:45.434Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:20:45.434Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/car-keeper-db/sites/car-keeper-db [none]
+[debug] [2026-06-26T19:20:45.971Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/car-keeper-db/sites/car-keeper-db 200
+[debug] [2026-06-26T19:20:45.971Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/car-keeper-db/sites/car-keeper-db {"name":"projects/car-keeper-db/sites/car-keeper-db","defaultUrl":"https://car-keeper-db.web.app","appId":"1:350765424150:web:c0f462df1ba56976615f37","type":"DEFAULT_SITE"}
+[debug] [2026-06-26T19:20:56.609Z] [web frameworks] effective firebase.json:  {
+  "hosting": [
+    {
+      "source": ".",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "frameworksBackend": {
+        "region": "us-central1"
+      },
+      "site": "car-keeper-db",
+      "rewrites": [
+        {
+          "source": "**",
+          "function": {
+            "functionId": "ssrcarkeeperdb",
+            "region": "us-central1",
+            "pinTag": true
+          }
+        }
+      ],
+      "redirects": [],
+      "headers": [
+        {
+          "source": "/_global-error",
+          "headers": [
+            {
+              "key": "x-nextjs-stale-time",
+              "value": "300"
+            },
+            {
+              "key": "x-nextjs-prerender",
+              "value": "1"
+            },
+            {
+              "key": "x-next-cache-tags",
+              "value": "_N_T_/layout,_N_T_/_global-error/layout,_N_T_/_global-error/page,_N_T_/_global-error"
+            }
+          ]
+        },
+        {
+          "source": "/icon.svg",
+          "headers": [
+            {
+              "key": "cache-control",
+              "value": "public, max-age=0, must-revalidate"
+            },
+            {
+              "key": "content-type",
+              "value": "image/svg+xml"
+            },
+            {
+              "key": "x-next-cache-tags",
+              "value": "_N_T_/layout,_N_T_/icon.svg/layout,_N_T_/icon.svg/route,_N_T_/icon.svg"
+            }
+          ]
+        },
+        {
+          "source": "**/*.[jt]s",
+          "headers": [
+            {
+              "key": "Set-Cookie",
+              "value": "__FIREBASE_DEFAULTS__=eyJjb25maWciOnsicHJvamVjdElkIjoiY2FyLWtlZXBlci1kYiIsImFwcElkIjoiMTozNTA3NjU0MjQxNTA6d2ViOmMwZjQ2MmRmMWJhNTY5NzY2MTVmMzciLCJzdG9yYWdlQnVja2V0IjoiY2FyLWtlZXBlci1kYi5maXJlYmFzZXN0b3JhZ2UuYXBwIiwiYXBpS2V5IjoiQUl6YVN5QlZlVVNINFV2T3BuSVBUa1R6dXhfZUFLNUxDU3FPdTM4IiwiYXV0aERvbWFpbiI6ImNhci1rZWVwZXItZGIuZmlyZWJhc2VhcHAuY29tIiwibWVzc2FnaW5nU2VuZGVySWQiOiIzNTA3NjU0MjQxNTAiLCJtZWFzdXJlbWVudElkIjoiRy1CM1BGTFhHVzVMIiwicHJvamVjdE51bWJlciI6IjM1MDc2NTQyNDE1MCIsInZlcnNpb24iOiIyIn0sIl9hdXRoVG9rZW5TeW5jVVJMIjoiL19fc2Vzc2lvbiJ9; SameSite=Strict; Expires=2028-05-21T06:00:56.609Z; Path=/;"
+            }
+          ]
+        }
+      ],
+      "cleanUrls": true,
+      "trailingSlash": false,
+      "public": ".firebase\\car-keeper-db\\hosting",
+      "webFramework": "next_ssr"
+    }
+  ],
+  "functions": [
+    {
+      "source": ".firebase\\car-keeper-db\\functions",
+      "codebase": "firebase-frameworks-car-keeper-db"
+    }
+  ]
+}
+[debug] [2026-06-26T19:20:56.609Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-06-26T19:20:56.609Z] > authorizing via signed-in user (dylanalso@gmail.com)
+[debug] [2026-06-26T19:20:56.609Z] [iam] checking project car-keeper-db for permissions ["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]
+[debug] [2026-06-26T19:20:56.609Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:20:56.609Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:20:56.609Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db:testIamPermissions [none]
+[debug] [2026-06-26T19:20:56.609Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db:testIamPermissions  x-goog-user-project=car-keeper-db
+[debug] [2026-06-26T19:20:56.609Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]}
+[debug] [2026-06-26T19:20:56.786Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db:testIamPermissions 200
+[debug] [2026-06-26T19:20:56.786Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get"]}
+[info] 
+[info] === Deploying to 'car-keeper-db'...
+[info] 
+[info] i  deploying functions, hosting 
+[debug] [2026-06-26T19:20:56.788Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:20:56.788Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:20:56.788Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db [none]
+[debug] [2026-06-26T19:20:56.889Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db 200
+[debug] [2026-06-26T19:20:56.889Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db {"projectNumber":"350765424150","projectId":"car-keeper-db","lifecycleState":"ACTIVE","name":"Car-Keeper-db","labels":{"firebase":"enabled","firebase-core":"disabled"},"createTime":"2026-06-05T16:36:19.405Z"}
+[info] i  functions: preparing codebase firebase-frameworks-car-keeper-db for deployment 
+[info] i  functions: ensuring required API cloudfunctions.googleapis.com is enabled... 
+[info] i  functions: ensuring required API cloudbuild.googleapis.com is enabled... 
+[info] i  artifactregistry: ensuring required API artifactregistry.googleapis.com is enabled... 
+[debug] [2026-06-26T19:20:56.891Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:20:56.891Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:20:56.891Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/car-keeper-db/adminSdkConfig [none]
+[debug] [2026-06-26T19:20:57.298Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/car-keeper-db/adminSdkConfig 200
+[debug] [2026-06-26T19:20:57.298Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/car-keeper-db/adminSdkConfig {"projectId":"car-keeper-db","storageBucket":"car-keeper-db.firebasestorage.app"}
+[debug] [2026-06-26T19:20:57.299Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:20:57.299Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:20:57.299Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/car-keeper-db/configs [none]
+[debug] [2026-06-26T19:20:57.811Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/car-keeper-db/configs 200
+[debug] [2026-06-26T19:20:57.811Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/car-keeper-db/configs {}
+[debug] [2026-06-26T19:20:57.812Z] Validating nodejs source
+[warn] !  functions: package.json indicates an outdated version of firebase-functions. Please upgrade using npm install --save firebase-functions@latest in your functions directory. 
+[warn] !  functions: Please note that there will be breaking changes when you upgrade. 
+[debug] [2026-06-26T19:20:58.557Z] > [functions] package.json contents: {
+  "name": "antigravity-car-keeper",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "firebase": "^12.14.0",
+    "next": "16.2.7",
+    "react": "19.2.4",
+    "react-datepicker": "^9.1.0",
+    "react-dom": "19.2.4",
+    "react-qr-code": "^2.2.0",
+    "firebase-frameworks": "^0.11.0",
+    "firebase-functions": "^6.0.1",
+    "firebase-admin": "^11.11.1"
+  },
+  "main": "server.js",
+  "engines": {
+    "node": "24"
+  }
+}
+[debug] [2026-06-26T19:20:58.557Z] Building nodejs source
+[info] i  functions: Loading and analyzing source code for codebase firebase-frameworks-car-keeper-db to determine what to deploy 
+[debug] [2026-06-26T19:20:58.557Z] Could not find functions.yaml. Must use http discovery
+[debug] [2026-06-26T19:20:58.562Z] Found firebase-functions binary at 'C:\Users\dylan\Development\antigravity-car-keeper\.firebase\car-keeper-db\functions\node_modules\.bin\firebase-functions'
+[info] Serving at port 8626
+
+[debug] [2026-06-26T19:20:59.117Z] Got response from /__/functions.yaml {"endpoints":{"ssrcarkeeperdb":{"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"concurrency":null,"serviceAccountEmail":null,"vpc":null,"platform":"gcfv2","region":["us-central1"],"labels":{},"httpsTrigger":{},"entryPoint":"ssrcarkeeperdb"}},"specVersion":"v1alpha1","requiredAPIs":[],"extensions":{}}
+[debug] [2026-06-26T19:21:03.145Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:03.145Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:03.145Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v1/projects/car-keeper-db/locations/-/functions [none]
+[debug] [2026-06-26T19:21:03.941Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v1/projects/car-keeper-db/locations/-/functions 200
+[debug] [2026-06-26T19:21:03.941Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v1/projects/car-keeper-db/locations/-/functions {}
+[debug] [2026-06-26T19:21:03.941Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:03.942Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:03.942Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v2/projects/car-keeper-db/locations/-/functions filter=environment%3D%22GEN_2%22
+[debug] [2026-06-26T19:21:04.363Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v2/projects/car-keeper-db/locations/-/functions 200
+[debug] [2026-06-26T19:21:04.364Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v2/projects/car-keeper-db/locations/-/functions {"functions":[{"name":"projects/car-keeper-db/locations/us-central1/functions/ssrcarkeeperdb","buildConfig":{"build":"projects/350765424150/locations/us-central1/builds/f500c7c9-f40b-4776-933f-d5d018ac5921","runtime":"nodejs24","entryPoint":"ssrcarkeeperdb","source":{"storageSource":{"bucket":"gcf-v2-sources-350765424150-us-central1","object":"ssrcarkeeperdb/function-source.zip","generation":"1782072855006304"}},"environmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"dockerRepository":"projects/car-keeper-db/locations/us-central1/repositories/gcf-artifacts","sourceProvenance":{"resolvedStorageSource":{"bucket":"gcf-v2-sources-350765424150-us-central1","object":"ssrcarkeeperdb/function-source.zip","generation":"1782072855006304"}},"dockerRegistry":"ARTIFACT_REGISTRY","serviceAccount":"projects/car-keeper-db/serviceAccounts/350765424150-compute@developer.gserviceaccount.com","automaticUpdatePolicy":{}},"serviceConfig":{"service":"projects/car-keeper-db/locations/us-central1/services/ssrcarkeeperdb","timeoutSeconds":60,"environmentVariables":{"VERCEL_URL":"car-keeper-db.web.app","__FIREBASE_FRAMEWORKS_ENTRY__":"next.js","__FIREBASE_DEFAULTS__":"{\"config\":{\"projectId\":\"car-keeper-db\",\"appId\":\"1:350765424150:web:c0f462df1ba56976615f37\",\"storageBucket\":\"car-keeper-db.firebasestorage.app\",\"apiKey\":\"AIzaSyBVeUSH4UvOpnIPTkTzux_eAK5LCSqOu38\",\"authDomain\":\"car-keeper-db.firebaseapp.com\",\"messagingSenderId\":\"350765424150\",\"measurementId\":\"G-B3PFLXGW5L\",\"projectNumber\":\"350765424150\",\"version\":\"2\"},\"_authTokenSyncURL\":\"/__session\"}","FIREBASE_CONFIG":"{\"projectId\":\"car-keeper-db\",\"storageBucket\":\"car-keeper-db.firebasestorage.app\"}","GCLOUD_PROJECT":"car-keeper-db","EVENTARC_CLOUD_EVENT_SOURCE":"projects/car-keeper-db/locations/us-central1/services/ssrcarkeeperdb","FUNCTION_TARGET":"ssrcarkeeperdb","LOG_EXECUTION_ID":"true"},"maxInstanceCount":20,"ingressSettings":"ALLOW_ALL","uri":"https://ssrcarkeeperdb-jsduqcytla-uc.a.run.app","serviceAccountEmail":"350765424150-compute@developer.gserviceaccount.com","availableMemory":"256Mi","allTrafficOnLatestRevision":true,"revision":"ssrcarkeeperdb-00009-bec","maxInstanceRequestConcurrency":80,"availableCpu":"1"},"state":"ACTIVE","updateTime":"2026-06-21T20:16:03.294313911Z","labels":{"firebase-functions-hash":"d0a3cce8a715e891f525a73d287bd73dc8047476","deployment-tool":"cli-firebase","firebase-functions-codebase":"firebase-frameworks-car-keeper-db"},"environment":"GEN_2","url":"https://us-central1-car-keeper-db.cloudfunctions.net/ssrcarkeeperdb","createTime":"2026-06-06T03:31:42.988804927Z","satisfiesPzi":true}]}
+[info] i  extensions: ensuring required API firebaseextensions.googleapis.com is enabled... 
+[debug] [2026-06-26T19:21:04.365Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-06-26T19:21:04.365Z] > authorizing via signed-in user (dylanalso@gmail.com)
+[debug] [2026-06-26T19:21:04.365Z] [iam] checking project car-keeper-db for permissions ["firebase.projects.get","firebaseextensions.instances.list"]
+[debug] [2026-06-26T19:21:04.365Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:04.365Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:04.365Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db:testIamPermissions [none]
+[debug] [2026-06-26T19:21:04.365Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db:testIamPermissions  x-goog-user-project=car-keeper-db
+[debug] [2026-06-26T19:21:04.365Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db:testIamPermissions {"permissions":["firebase.projects.get","firebaseextensions.instances.list"]}
+[debug] [2026-06-26T19:21:04.568Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db:testIamPermissions 200
+[debug] [2026-06-26T19:21:04.568Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db:testIamPermissions {"permissions":["firebase.projects.get","firebaseextensions.instances.list"]}
+[debug] [2026-06-26T19:21:04.569Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:04.569Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:04.569Z] >>> [apiv2][query] GET https://firebaseextensions.googleapis.com/v1beta/projects/car-keeper-db/instances pageSize=100&pageToken=
+[debug] [2026-06-26T19:21:04.978Z] <<< [apiv2][status] GET https://firebaseextensions.googleapis.com/v1beta/projects/car-keeper-db/instances 200
+[debug] [2026-06-26T19:21:04.978Z] <<< [apiv2][body] GET https://firebaseextensions.googleapis.com/v1beta/projects/car-keeper-db/instances {}
+[info] i  functions: Loaded environment variables from .env. 
+[info] i  functions: preparing .firebase\car-keeper-db\functions directory for uploading... 
+[info] i  functions: packaged C:\Users\dylan\Development\antigravity-car-keeper\.firebase\car-keeper-db\functions (512.94 MB) for uploading 
+[info] i  functions: ensuring required API run.googleapis.com is enabled... 
+[info] i  functions: ensuring required API eventarc.googleapis.com is enabled... 
+[info] i  functions: ensuring required API pubsub.googleapis.com is enabled... 
+[info] i  functions: ensuring required API storage.googleapis.com is enabled... 
+[info] i  functions: generating the service identity for pubsub.googleapis.com... 
+[debug] [2026-06-26T19:21:18.031Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:18.031Z] Checked if tokens are valid: true, expires at: 1782505223884
+[info] i  functions: generating the service identity for eventarc.googleapis.com... 
+[debug] [2026-06-26T19:21:18.031Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:18.031Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:18.031Z] >>> [apiv2][query] POST https://serviceusage.googleapis.com/v1beta1/projects/350765424150/services/pubsub.googleapis.com:generateServiceIdentity [none]
+[debug] [2026-06-26T19:21:18.031Z] >>> [apiv2][(partial)header] POST https://serviceusage.googleapis.com/v1beta1/projects/350765424150/services/pubsub.googleapis.com:generateServiceIdentity  x-goog-user-project=350765424150
+[debug] [2026-06-26T19:21:18.031Z] >>> [apiv2][body] POST https://serviceusage.googleapis.com/v1beta1/projects/350765424150/services/pubsub.googleapis.com:generateServiceIdentity {}
+[debug] [2026-06-26T19:21:18.032Z] >>> [apiv2][query] POST https://serviceusage.googleapis.com/v1beta1/projects/350765424150/services/eventarc.googleapis.com:generateServiceIdentity [none]
+[debug] [2026-06-26T19:21:18.032Z] >>> [apiv2][(partial)header] POST https://serviceusage.googleapis.com/v1beta1/projects/350765424150/services/eventarc.googleapis.com:generateServiceIdentity  x-goog-user-project=350765424150
+[debug] [2026-06-26T19:21:18.032Z] >>> [apiv2][body] POST https://serviceusage.googleapis.com/v1beta1/projects/350765424150/services/eventarc.googleapis.com:generateServiceIdentity {}
+[debug] [2026-06-26T19:21:18.700Z] <<< [apiv2][status] POST https://serviceusage.googleapis.com/v1beta1/projects/350765424150/services/pubsub.googleapis.com:generateServiceIdentity 200
+[debug] [2026-06-26T19:21:18.700Z] <<< [apiv2][body] POST https://serviceusage.googleapis.com/v1beta1/projects/350765424150/services/pubsub.googleapis.com:generateServiceIdentity {"name":"operations/finished.DONE_OPERATION","done":true,"response":{"@type":"type.googleapis.com/google.api.serviceusage.v1beta1.ServiceIdentity","email":"service-350765424150@gcp-sa-pubsub.iam.gserviceaccount.com","uniqueId":"110602061247300032017"}}
+[debug] [2026-06-26T19:21:18.700Z] <<< [apiv2][status] POST https://serviceusage.googleapis.com/v1beta1/projects/350765424150/services/eventarc.googleapis.com:generateServiceIdentity 200
+[debug] [2026-06-26T19:21:18.700Z] <<< [apiv2][body] POST https://serviceusage.googleapis.com/v1beta1/projects/350765424150/services/eventarc.googleapis.com:generateServiceIdentity {"name":"operations/finished.DONE_OPERATION","done":true,"response":{"@type":"type.googleapis.com/google.api.serviceusage.v1beta1.ServiceIdentity","email":"service-350765424150@gcp-sa-eventarc.iam.gserviceaccount.com","uniqueId":"104921834003270042502"}}
+[debug] [2026-06-26T19:21:18.702Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:18.702Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:18.702Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db [none]
+[debug] [2026-06-26T19:21:19.006Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db 200
+[debug] [2026-06-26T19:21:19.006Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/car-keeper-db {"projectNumber":"350765424150","projectId":"car-keeper-db","lifecycleState":"ACTIVE","name":"Car-Keeper-db","labels":{"firebase":"enabled","firebase-core":"disabled"},"createTime":"2026-06-05T16:36:19.405Z"}
+[debug] [2026-06-26T19:21:19.006Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:19.006Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:19.006Z] >>> [apiv2][query] GET https://compute.googleapis.com/compute/v1/projects/350765424150 [none]
+[debug] [2026-06-26T19:21:19.314Z] <<< [apiv2][status] GET https://compute.googleapis.com/compute/v1/projects/350765424150 403
+[debug] [2026-06-26T19:21:19.314Z] <<< [apiv2][body] GET https://compute.googleapis.com/compute/v1/projects/350765424150 {"error":{"code":403,"message":"Compute Engine API has not been used in project 350765424150 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=350765424150 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.","errors":[{"message":"Compute Engine API has not been used in project 350765424150 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=350765424150 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.","domain":"usageLimits","reason":"accessNotConfigured","extendedHelp":"https://console.developers.google.com"}],"status":"PERMISSION_DENIED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"SERVICE_DISABLED","domain":"googleapis.com","metadata":{"containerInfo":"350765424150","activationUrl":"https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=350765424150","consumer":"projects/350765424150","service":"compute.googleapis.com","serviceTitle":"Compute Engine API"}},{"@type":"type.googleapis.com/google.rpc.LocalizedMessage","locale":"en-US","message":"Compute Engine API has not been used in project 350765424150 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=350765424150 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Google developers console API activation","url":"https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=350765424150"}]}]}}
+[debug] [2026-06-26T19:21:19.315Z] unable to look up default compute service account. Falling back to 350765424150-compute@developer.gserviceaccount.com. Error: {"name":"FirebaseError","children":[],"context":{"body":{"error":{"code":403,"message":"Compute Engine API has not been used in project 350765424150 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=350765424150 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.","errors":[{"message":"Compute Engine API has not been used in project 350765424150 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=350765424150 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.","domain":"usageLimits","reason":"accessNotConfigured","extendedHelp":"https://console.developers.google.com"}],"status":"PERMISSION_DENIED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"SERVICE_DISABLED","domain":"googleapis.com","metadata":{"containerInfo":"350765424150","activationUrl":"https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=350765424150","consumer":"projects/350765424150","service":"compute.googleapis.com","serviceTitle":"Compute Engine API"}},{"@type":"type.googleapis.com/google.rpc.LocalizedMessage","locale":"en-US","message":"Compute Engine API has not been used in project 350765424150 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=350765424150 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Google developers console API activation","url":"https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=350765424150"}]}]}},"response":{"statusCode":403}},"exit":1,"message":"Request to https://compute.googleapis.com/compute/v1/projects/350765424150 had HTTP Error: 403, Compute Engine API has not been used in project 350765424150 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/compute.googleapis.com/overview?project=350765424150 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.","status":403}
+[debug] [2026-06-26T19:21:19.316Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:19.316Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:19.316Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/car-keeper-db/sites/car-keeper-db [none]
+[debug] [2026-06-26T19:21:19.937Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/car-keeper-db/sites/car-keeper-db 200
+[debug] [2026-06-26T19:21:19.937Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/car-keeper-db/sites/car-keeper-db {"name":"projects/car-keeper-db/sites/car-keeper-db","defaultUrl":"https://car-keeper-db.web.app","appId":"1:350765424150:web:c0f462df1ba56976615f37","type":"DEFAULT_SITE"}
+[debug] [2026-06-26T19:21:19.938Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:19.938Z] Checked if tokens are valid: true, expires at: 1782505223884
+[debug] [2026-06-26T19:21:19.938Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/car-keeper-db/versions [none]
+[debug] [2026-06-26T19:21:19.938Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/car-keeper-db/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase","firebase-web-framework":"next_ssr"}}

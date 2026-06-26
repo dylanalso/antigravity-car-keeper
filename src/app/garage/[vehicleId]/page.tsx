@@ -704,7 +704,12 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
             {vehicle.photoUrl && (
               <div style={{ width: '100%', height: '300px', borderRadius: 'var(--radius-lg)', overflow: 'hidden', marginBottom: 'var(--space-6)' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={vehicle.photoUrl} alt={`${vehicle.year} ${vehicle.make} ${vehicle.model}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img 
+                  src={vehicle.photoUrl} 
+                  alt={`${vehicle.year} ${vehicle.make} ${vehicle.model}`} 
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', cursor: 'zoom-in' }} 
+                  onClick={() => setPreviewImageUrl(vehicle.photoUrl!)}
+                />
               </div>
             )}
             <div className="flex-between" style={{ alignItems: 'flex-start', marginBottom: 'var(--space-2)' }}>

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { getUnreadCount } from '@/lib/firebase/services/notification';
 
 export default function Navigation() {
@@ -10,6 +11,8 @@ export default function Navigation() {
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const isProfilePage = pathname === '/profile';
 
   const [unreadCount, setUnreadCount] = useState(0);
 
@@ -39,10 +42,10 @@ export default function Navigation() {
   );
 
   return (
-    <nav className="flex-between" style={{ background: 'var(--bg-primary)', borderBottom: '1px solid var(--border-color)', position: 'sticky', top: 0, zIndex: 100, padding: 'var(--space-2) 0' }}>
+    <nav className="flex-between" style={{ background: 'var(--bg-primary)', position: 'sticky', top: 0, zIndex: 100}}>
       <div className="container flex-between" style={{ width: '100%' }}>
         <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
-          <img src="/carKeeper.svg" alt="Car Keeper Logo" style={{ height: '120px', width: 'auto', margin: '-30px 0' }} />
+          <img src="/carKeeper.svg" alt="Car Keeper Logo" style={{ height: '100px', width: 'auto', margin: '0px', padding: '0px' }} />
         </Link>
         
         {/* Desktop Navigation */}
@@ -105,7 +108,18 @@ export default function Navigation() {
         {/* Mobile Navigation Toggle */}
         <div className="show-on-mobile" style={{ alignItems: 'center', gap: 'var(--space-4)' }}>
           {user && (
-            <div style={{ display: 'flex', alignItems: 'center' }}>
+            <Link 
+              href="/profile"
+              style={{ 
+                display: 'flex', 
+                alignItems: 'center',
+                transition: 'all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                transform: isProfilePage ? 'scale(0)' : 'scale(1)',
+                opacity: isProfilePage ? 0 : 1,
+                width: isProfilePage ? '0px' : '32px',
+                pointerEvents: isProfilePage ? 'none' : 'auto'
+              }}
+            >
               {user.photoURL ? (
                 <img src={user.photoURL} alt="Avatar" style={{ width: '32px', height: '32px', borderRadius: '50%', border: '2px solid var(--border-light)' }} />
               ) : (
@@ -113,8 +127,8 @@ export default function Navigation() {
                   {user.displayName?.charAt(0) || 'U'}
                 </div>
               )}
-            </div>
-          )}
+            </Link>
+           )}
           <button 
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)} 
             style={{ background: 'none', border: 'none', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 'var(--space-2)' }}

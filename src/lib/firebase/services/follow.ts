@@ -72,3 +72,10 @@ export const getFollowing = async (currentUid: string): Promise<string[]> => {
   const snap = await getDocs(followingRef);
   return snap.docs.map(doc => doc.id);
 };
+
+export const getFollowers = async (targetUid: string): Promise<string[]> => {
+  const { collection, getDocs } = await import('firebase/firestore');
+  const followersRef = collection(db, 'users', targetUid, 'followers');
+  const snap = await getDocs(followersRef);
+  return snap.docs.map(doc => doc.id);
+};

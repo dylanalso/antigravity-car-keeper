@@ -21,7 +21,7 @@ export default function RootLayout({
       <body>
         <AuthProvider>
           <Navigation />
-          <main className="container" style={{ marginTop: 'var(--space-8)' }}>
+          <main className="container">
             {children}
           </main>
           <CookieNotice />

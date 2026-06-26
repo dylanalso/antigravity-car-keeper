@@ -154,7 +154,7 @@ export default function FeedPage() {
       </div>
 
       {followingCount === 0 ? (
-        <div className="glass-panel flex-center" style={{ flexDirection: 'column', padding: 'var(--space-12) 0' }}>
+        <div className="glass-panel flex-center" style={{ flexDirection: 'column', padding: 'var(--space-12) var(--space-4)', textAlign: 'center' }}>
           <h2 style={{ color: 'var(--text-muted)' }}>Your feed is empty!</h2>
           <p style={{ marginBottom: 'var(--space-6)' }}>You aren't following anyone yet. Find some fellow enthusiasts to see their cars here.</p>
           <Link href="/explore">
@@ -162,7 +162,7 @@ export default function FeedPage() {
           </Link>
         </div>
       ) : feedGroups.length === 0 ? (
-        <div className="glass-panel flex-center" style={{ flexDirection: 'column', padding: 'var(--space-12) 0' }}>
+        <div className="glass-panel flex-center" style={{ flexDirection: 'column', padding: 'var(--space-12) var(--space-4)', textAlign: 'center' }}>
           <h2 style={{ color: 'var(--text-muted)' }}>No updates found.</h2>
           <p>The users you follow haven't posted anything yet.</p>
         </div>

@@ -6,6 +6,7 @@ import { getUserProfile, updateUserProfile, checkUsernameAvailable, uploadProfil
 import { getVehiclesByUser } from '@/lib/firebase/services/vehicle';
 import { addPost, getPostsByUser, Post, getSavedPosts } from '@/lib/firebase/services/post';
 import { uploadFile } from '@/lib/firebase/services/storage';
+import { getFollowers, getFollowing } from '@/lib/firebase/services/follow';
 import PostCard from '@/components/PostCard';
 import Link from 'next/link';
 
@@ -29,6 +30,8 @@ export default function ProfilePage() {
   
   const [showImageModal, setShowImageModal] = useState(false);
   const [followModalType, setFollowModalType] = useState<'followers' | 'following' | null>(null);
+  const [followModalUsers, setFollowModalUsers] = useState<UserProfile[]>([]);
+  const [followModalLoading, setFollowModalLoading] = useState(false);
   
   const [activeFeed, setActiveFeed] = useState<'posts' | 'saved'>('posts');
   const [savedPosts, setSavedPosts] = useState<Post[]>([]);
@@ -40,6 +43,29 @@ export default function ProfilePage() {
       setLoading(false);
     }
   }, [user, authLoading]);
+
+  useEffect(() => {
+    if (!followModalType || !user) return;
+    const loadModalUsers = async () => {
+      setFollowModalLoading(true);
+      setFollowModalUsers([]);
+      try {
+        let uids: string[] = [];
+        if (followModalType === 'followers') {
+          uids = await getFollowers(user.uid);
+        } else if (followModalType === 'following') {
+          uids = await getFollowing(user.uid);
+        }
+        
+        const profiles = await Promise.all(uids.map(uid => getUserProfile(uid)));
+        setFollowModalUsers(profiles.filter(p => p !== null) as UserProfile[]);
+      } catch (error) {
+        console.error(`Error loading ${followModalType}:`, error);
+      }
+      setFollowModalLoading(false);
+    };
+    loadModalUsers();
+  }, [followModalType, user]);
 
   const fetchProfile = async (uid: string) => {
     setLoading(true);
@@ -195,8 +221,8 @@ export default function ProfilePage() {
   return (
     <div style={{ maxWidth: '800px', margin: '0 auto', padding: 'var(--space-6) 0' }}>
       <div className="glass-panel animate-fade-in" style={{ marginBottom: 'var(--space-8)' }}>
-        <div className="flex-between" style={{ alignItems: 'flex-start', marginBottom: 'var(--space-6)', flexWrap: 'wrap', gap: 'var(--space-4)' }}>
-          <div style={{ display: 'flex', gap: 'var(--space-5)', alignItems: 'center' }}>
+        <div className="profile-header-container">
+          <div className="profile-header-info">
             <div style={{ position: 'relative' }}>
               {profile.photoURL ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -219,7 +245,7 @@ export default function ProfilePage() {
               )}
             </div>
             
-            <div>
+            <div className="profile-name-container">
               {editing ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
                   <input 
@@ -243,14 +269,14 @@ export default function ProfilePage() {
                 </div>
               ) : (
                 <>
-                  <h1 style={{ fontSize: '2rem', marginBottom: '0' }}>{profile.displayName || 'No Name'}</h1>
-                  {profile.username && <p style={{ margin: 0, color: 'var(--accent-color)', fontWeight: 500 }}>@{profile.username}</p>}
+                  <h1 className="profile-name">{profile.displayName || 'No Name'}</h1>
+                  {profile.username && <p className="profile-handle" style={{ color: 'var(--accent-color)' }}>@{profile.username}</p>}
                 </>
               )}
             </div>
           </div>
           
-          <div>
+          <div className="profile-header-actions">
             {editing ? (
               <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
                 <button className="btn-secondary" onClick={() => { setEditing(false); setErrorMsg(''); }} disabled={saving || uploadingImage}>Cancel</button>
@@ -268,7 +294,7 @@ export default function ProfilePage() {
           </div>
         )}
 
-        <div className="profile-stats-grid">
+        <div className="profile-stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 'var(--space-4)', marginBottom: 'var(--space-6)', borderTop: '1px solid var(--border-light)', borderBottom: '1px solid var(--border-light)', padding: 'var(--space-4) 0' }}>
           <div style={{ cursor: 'pointer' }} onClick={() => setFollowModalType('followers')}>
             <span style={{ fontSize: '1.5rem', fontWeight: 'bold', color: 'var(--text-primary)' }}>{profile.followersCount || 0}</span>
             <span style={{ color: 'var(--text-muted)', marginLeft: 'var(--space-2)' }}>Followers</span>
@@ -289,7 +315,7 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        <div>
+        <div style={{ marginTop: 'var(--space-4)' }}>
           <h3 style={{ marginBottom: 'var(--space-3)' }}>About</h3>
           {editing ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
@@ -473,14 +499,40 @@ export default function ProfilePage() {
           style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           onClick={() => setFollowModalType(null)}
         >
-          <div className="glass-panel" style={{ width: '400px', maxWidth: '90%', maxHeight: '80vh', overflowY: 'auto', cursor: 'default' }} onClick={e => e.stopPropagation()}>
+          <div className="glass-panel" style={{ width: '400px', maxWidth: '90%', maxHeight: '80vh', display: 'flex', flexDirection: 'column', cursor: 'default' }} onClick={e => e.stopPropagation()}>
             <div className="flex-between" style={{ marginBottom: 'var(--space-4)' }}>
               <h2 style={{ margin: 0, textTransform: 'capitalize' }}>{followModalType}</h2>
               <button className="btn-secondary" onClick={() => setFollowModalType(null)} style={{ padding: 'var(--space-1) var(--space-3)' }}>Close</button>
             </div>
-            <p style={{ color: 'var(--text-muted)', textAlign: 'center', padding: 'var(--space-4) 0' }}>
-              List of {followModalType} will appear here soon.
-            </p>
+            <div style={{ overflowY: 'auto', flex: 1, paddingRight: 'var(--space-2)' }}>
+              {followModalLoading ? (
+                <p style={{ color: 'var(--text-muted)', textAlign: 'center', padding: 'var(--space-4) 0' }}>Loading...</p>
+              ) : followModalUsers.length === 0 ? (
+                <p style={{ color: 'var(--text-muted)', textAlign: 'center', padding: 'var(--space-4) 0' }}>No users found.</p>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+                  {followModalUsers.map(u => (
+                    <Link key={u.uid} href={`/profile/${u.uid}`} onClick={() => setFollowModalType(null)} style={{ textDecoration: 'none', color: 'inherit' }}>
+                      <div className="flex-between hover-bg" style={{ padding: 'var(--space-2)', borderRadius: 'var(--radius-md)', alignItems: 'center' }}>
+                        <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center' }}>
+                          {u.photoURL ? (
+                            <img src={u.photoURL} alt="Avatar" style={{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover' }} />
+                          ) : (
+                            <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--accent-gradient)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
+                              {u.displayName?.charAt(0) || 'U'}
+                            </div>
+                          )}
+                          <div>
+                            <div style={{ fontWeight: 'bold', fontSize: '0.95rem' }}>{u.displayName || 'No Name'}</div>
+                            {u.username && <div style={{ fontSize: '0.8rem', color: 'var(--accent-primary)' }}>@{u.username}</div>}
+                          </div>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}
