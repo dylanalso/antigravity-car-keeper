@@ -214,6 +214,10 @@ export default function ProfilePage() {
     return <SignInPrompt message="Please sign in to view your profile." />;
   }
 
+  if (!profile) {
+    return <div className="flex-center" style={{ marginTop: 'var(--space-12)' }}><p>Loading Profile Data...</p></div>;
+  }
+
   return (
     <div style={{ maxWidth: '800px', margin: '0 auto', padding: 'var(--space-6) 0' }}>
       <div className="glass-panel animate-fade-in" style={{ marginBottom: 'var(--space-8)' }}>
