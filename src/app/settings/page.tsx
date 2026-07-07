@@ -3,6 +3,7 @@
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
+import SignInPrompt from '@/components/SignInPrompt';
 import { getUserProfile, updateUserProfile, UserProfile } from '@/lib/firebase/services/user';
 
 export default function SettingsPage() {
@@ -57,12 +58,7 @@ export default function SettingsPage() {
   }
 
   if (!user) {
-    return (
-      <div className="flex-center" style={{ marginTop: 'var(--space-12)', flexDirection: 'column' }}>
-        <h2>Sign In Required</h2>
-        <p>Please sign in to view your settings.</p>
-      </div>
-    );
+    return <SignInPrompt message="Please sign in to view your settings." />;
   }
 
   return (

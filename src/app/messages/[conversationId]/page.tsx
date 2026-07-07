@@ -5,6 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import { subscribeToMessages, getConversation, sendMessage, Message, Conversation } from '@/lib/firebase/services/messaging';
 import { getUserProfile, UserProfile } from '@/lib/firebase/services/user';
 import Link from 'next/link';
+import SignInPrompt from '@/components/SignInPrompt';
 
 export default function ChatPage({ params }: { params: Promise<{ conversationId: string }> }) {
   const { user, loading: authLoading } = useAuth();
@@ -67,11 +68,7 @@ export default function ChatPage({ params }: { params: Promise<{ conversationId:
   }
 
   if (!user) {
-    return (
-      <div className="flex-center" style={{ marginTop: 'var(--space-12)', flexDirection: 'column' }}>
-        <h2>Sign In Required</h2>
-      </div>
-    );
+    return <SignInPrompt message="Please sign in to view this conversation." />;
   }
 
   return (

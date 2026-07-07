@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { getVehiclesByUser, addVehicle, updateVehicle, Vehicle } from '@/lib/firebase/services/vehicle';
 import { uploadFile } from '@/lib/firebase/services/storage';
+import SignInPrompt from '@/components/SignInPrompt';
 
 export default function GaragePage() {
   const { user, loading: authLoading } = useAuth();
@@ -99,12 +100,7 @@ export default function GaragePage() {
   }
 
   if (!user) {
-    return (
-      <div className="flex-center" style={{ marginTop: 'var(--space-12)', flexDirection: 'column' }}>
-        <h2>Sign In Required</h2>
-        <p>Please sign in to view your garage.</p>
-      </div>
-    );
+    return <SignInPrompt message="Please sign in to view your garage." />;
   }
 
   return (

@@ -24,6 +24,9 @@ export default function RootLayout({
           <main className="container">
             {children}
           </main>
+          <footer className="desktop-only" style={{ textAlign: 'center', padding: 'var(--space-6)', color: 'var(--text-muted)', fontSize: '0.875rem', marginTop: 'auto' }}>
+            &copy; {new Date().getFullYear()} Car Keeper. All rights reserved.
+          </footer>
           <CookieNotice />
         </AuthProvider>
       </body>

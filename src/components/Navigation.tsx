@@ -101,7 +101,10 @@ export default function Navigation() {
               )}
             </div>
           ) : (
-            <button className="btn-primary" onClick={signInWithGoogle}>Sign In</button>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '4px' }}>
+              <button className="btn-primary" onClick={signInWithGoogle}>Sign In</button>
+              <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>By creating an account you agree to our terms of service</span>
+            </div>
           )}
         </div>
 
@@ -179,7 +182,10 @@ export default function Navigation() {
               <button onClick={() => { logout(); setMobileMenuOpen(false); }} style={{ fontWeight: 500, color: 'var(--danger)', background: 'none', border: 'none', textAlign: 'left', padding: 0, fontSize: '1rem' }}>Sign Out</button>
             </>
           ) : (
-             <button className="btn-primary" onClick={() => { signInWithGoogle(); setMobileMenuOpen(false); }} style={{ width: '100%' }}>Sign In</button>
+             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center', marginTop: 'var(--space-2)' }}>
+               <button className="btn-primary" onClick={() => { signInWithGoogle(); setMobileMenuOpen(false); }} style={{ width: '100%' }}>Sign In</button>
+               <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textAlign: 'center' }}>By creating an account you agree to our terms of service</span>
+             </div>
           )}
         </div>
       )}

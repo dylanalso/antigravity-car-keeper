@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
+import SignInPrompt from '@/components/SignInPrompt';
 import { subscribeToConversations, Conversation } from '@/lib/firebase/services/messaging';
 import { getUserProfile, UserProfile } from '@/lib/firebase/services/user';
 import Link from 'next/link';
@@ -40,12 +41,7 @@ export default function InboxPage() {
   }
 
   if (!user) {
-    return (
-      <div className="flex-center" style={{ marginTop: 'var(--space-12)', flexDirection: 'column' }}>
-        <h2>Sign In Required</h2>
-        <p>Please sign in to view your messages.</p>
-      </div>
-    );
+    return <SignInPrompt message="Please sign in to view your messages." />;
   }
 
   return (

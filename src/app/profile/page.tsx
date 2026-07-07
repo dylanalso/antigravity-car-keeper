@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
+import SignInPrompt from '@/components/SignInPrompt';
 import { getUserProfile, updateUserProfile, checkUsernameAvailable, uploadProfileImage, UserProfile } from '@/lib/firebase/services/user';
 import { getVehiclesByUser } from '@/lib/firebase/services/vehicle';
 import { addPost, getPostsByUser, Post, getSavedPosts } from '@/lib/firebase/services/post';
@@ -209,13 +210,8 @@ export default function ProfilePage() {
     return <div className="flex-center" style={{ marginTop: 'var(--space-12)' }}><p>Loading...</p></div>;
   }
 
-  if (!user || !profile) {
-    return (
-      <div className="flex-center" style={{ marginTop: 'var(--space-12)', flexDirection: 'column' }}>
-        <h2>Sign In Required</h2>
-        <p>Please sign in to view your profile.</p>
-      </div>
-    );
+  if (!user) {
+    return <SignInPrompt message="Please sign in to view your profile." />;
   }
 
   return (

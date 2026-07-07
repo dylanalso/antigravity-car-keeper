@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export default function Home() {
   return (
-    <div style={{ textAlign: 'center', marginTop: 'var(--space-12)' }}>
+    <div style={{ textAlign: 'center', marginTop: 'var(--space-12)', paddingBottom: 'var(--space-12)' }}>
       <h1 className="animate-fade-in" style={{ fontSize: '4rem', marginBottom: 'var(--space-4)' }}>
         Your Garage in the Cloud
       </h1>

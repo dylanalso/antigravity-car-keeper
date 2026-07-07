@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { getNotifications, markAsRead, markAllAsRead, AppNotification } from '@/lib/firebase/services/notification';
 import { getUserProfile, UserProfile } from '@/lib/firebase/services/user';
+import SignInPrompt from '@/components/SignInPrompt';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
@@ -76,12 +77,7 @@ export default function NotificationsPage() {
   }
 
   if (!user) {
-    return (
-      <div className="flex-center" style={{ marginTop: 'var(--space-12)', flexDirection: 'column' }}>
-        <h2>Sign In Required</h2>
-        <p>Please sign in to view your notifications.</p>
-      </div>
-    );
+    return <SignInPrompt message="Please sign in to view your notifications." />;
   }
 
   return (

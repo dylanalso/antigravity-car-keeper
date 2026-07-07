@@ -6,6 +6,7 @@ import { getFollowing } from '@/lib/firebase/services/follow';
 import { getFeedPosts, FeedPost } from '@/lib/firebase/services/feed';
 import { getUserProfile, UserProfile } from '@/lib/firebase/services/user';
 import Link from 'next/link';
+import SignInPrompt from '@/components/SignInPrompt';
 
 interface FeedGroup {
   id: string;
@@ -136,12 +137,7 @@ export default function FeedPage() {
   }
 
   if (!user) {
-    return (
-      <div className="flex-center" style={{ marginTop: 'var(--space-12)', flexDirection: 'column' }}>
-        <h2>Sign In Required</h2>
-        <p>Please sign in to view your social feed.</p>
-      </div>
-    );
+    return <SignInPrompt message="Please sign in to view your social feed." />;
   }
 
   return (
