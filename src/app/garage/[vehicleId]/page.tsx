@@ -16,13 +16,14 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 
 export default function VehicleDetailPage({ params }: { params: Promise<{ vehicleId: string }> }) {
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, signInWithGoogle } = useAuth();
   const [vehicle, setVehicle] = useState<Vehicle | null>(null);
   const [logs, setLogs] = useState<MaintenanceLog[]>([]);
   const [fuelLogs, setFuelLogs] = useState<FuelLog[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'maintenance' | 'fuel' | 'todos'>('maintenance');
   const [measurementSystem, setMeasurementSystem] = useState<'imperial' | 'metric'>('imperial');
+  const [fetchError, setFetchError] = useState<string | null>(null);
   
   const [todos, setTodos] = useState<Todo[]>([]);
   const [newTodoTask, setNewTodoTask] = useState('');
@@ -99,27 +100,44 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
 
   const fetchData = async () => {
     setLoading(true);
+    setFetchError(null);
     try {
       const vData = await getVehicleById(vehicleId);
-      setVehicle(vData);
       
-      if (vData) {
-        const [lData, fData, tData] = await Promise.all([
-          getMaintenanceLogsByVehicle(vehicleId),
-          getFuelLogsByVehicle(vehicleId),
-          getTodosByVehicle(vehicleId)
-        ]);
-        setLogs(lData);
-        setFuelLogs(fData);
-        setTodos(tData);
+      // Enforce frontend visibility check
+      const isOwnerOrShared = user?.uid && (vData?.ownerUid === user.uid || vData?.sharedWith?.includes(user.uid));
+      if (vData && !vData.isPublic && !isOwnerOrShared) {
+        setFetchError('private');
+        setVehicle(null);
+      } else if (vData) {
+        setVehicle(vData);
+        
+        // Fetch logs separately so permissions errors don't block the vehicle from displaying
+        try {
+          const [lData, fData, tData] = await Promise.all([
+            getMaintenanceLogsByVehicle(vehicleId),
+            getFuelLogsByVehicle(vehicleId),
+            user ? getTodosByVehicle(vehicleId) : Promise.resolve([])
+          ]);
+          setLogs(lData);
+          setFuelLogs(fData);
+          setTodos(tData);
+        } catch (logError) {
+          console.error("Error fetching logs (possibly due to permissions):", logError);
+        }
       }
       
       if (user) {
         const profile = await getUserProfile(user.uid);
         if (profile?.measurementSystem) setMeasurementSystem(profile.measurementSystem);
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error fetching vehicle data:", error);
+      if (error?.code === 'permission-denied') {
+        setFetchError('private');
+      } else {
+        setFetchError('error');
+      }
     }
     setLoading(false);
   };
@@ -469,11 +487,27 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
     return <div className="flex-center" style={{ marginTop: 'var(--space-12)' }}><p>Loading...</p></div>;
   }
 
+  if (fetchError === 'private') {
+    return (
+      <div className="flex-center" style={{ marginTop: 'var(--space-12)', flexDirection: 'column', textAlign: 'center', gap: 'var(--space-4)' }}>
+        <h2>This vehicle profile is private.</h2>
+        {!user && (
+          <div>
+            <p style={{ color: 'var(--text-secondary)', marginBottom: 'var(--space-4)' }}>Sign in to view your own vehicles or shared profiles.</p>
+            <button className="btn-primary" onClick={signInWithGoogle}>Sign In / Create Account</button>
+            <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 'var(--space-2)' }}>By creating an account you agree to our terms of service</p>
+          </div>
+        )}
+        <Link href="/"><button className="btn-secondary" style={{ marginTop: 'var(--space-4)' }}>Back Home</button></Link>
+      </div>
+    );
+  }
+
   if (!vehicle) {
     return (
       <div className="flex-center" style={{ marginTop: 'var(--space-12)', flexDirection: 'column' }}>
         <h2>Vehicle Not Found</h2>
-        <Link href="/garage"><button className="btn-secondary" style={{ marginTop: 'var(--space-4)' }}>Back to Garage</button></Link>
+        <Link href="/"><button className="btn-secondary" style={{ marginTop: 'var(--space-4)' }}>Back Home</button></Link>
       </div>
     );
   }
@@ -483,6 +517,19 @@ export default function VehicleDetailPage({ params }: { params: Promise<{ vehicl
 
   return (
     <div style={{ maxWidth: '1000px', margin: '0 auto', padding: 'var(--space-6) 0' }}>
+      {!user && vehicle.isPublic && (
+        <div className="glass-panel animate-fade-in" style={{ marginBottom: 'var(--space-6)', background: 'var(--accent-gradient)', color: 'white', textAlign: 'center', padding: 'var(--space-6)', border: 'none' }}>
+          <h2 style={{ color: 'white', marginBottom: 'var(--space-2)' }}>Join Car Keeper!</h2>
+          <p style={{ color: 'rgba(255,255,255,0.9)', marginBottom: 'var(--space-4)', maxWidth: '600px', margin: '0 auto var(--space-4) auto' }}>
+            You are viewing a public vehicle profile. Create a free account to track your own vehicles, save maintenance records, and share your build with friends.
+          </p>
+          <button className="btn-secondary" onClick={signInWithGoogle} style={{ background: 'white', color: 'var(--accent-primary)', border: 'none', fontWeight: 600, padding: 'var(--space-3) var(--space-6)' }}>
+            Create Free Account
+          </button>
+          <p style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.7)', marginTop: 'var(--space-3)' }}>By creating an account you agree to our terms of service</p>
+        </div>
+      )}
+
       <Link href="/garage" style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)', marginBottom: 'var(--space-4)', color: 'var(--text-secondary)', fontWeight: 500, transition: 'color 0.2s ease' }} title="Back to Garage">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <line x1="19" y1="12" x2="5" y2="12"></line>

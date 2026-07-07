@@ -120,6 +120,13 @@ export const getAllVehicles = async (): Promise<Vehicle[]> => {
   return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }) as Vehicle);
 };
 
+export const getPublicVehicles = async (): Promise<Vehicle[]> => {
+  const vehiclesRef = collection(db, 'vehicles');
+  const q = query(vehiclesRef, where('isPublic', '==', true));
+  const snap = await getDocs(q);
+  return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }) as Vehicle);
+};
+
 export const getVehicleById = async (vehicleId: string): Promise<Vehicle | null> => {
   const vehicleRef = doc(db, 'vehicles', vehicleId);
   const vehicleSnap = await getDoc(vehicleRef);

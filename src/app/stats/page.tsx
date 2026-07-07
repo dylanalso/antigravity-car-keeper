@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import { getAllVehicles, Vehicle } from '@/lib/firebase/services/vehicle';
+import { getPublicVehicles, Vehicle } from '@/lib/firebase/services/vehicle';
 import { useAuth } from '@/context/AuthContext';
 import { getUserProfile } from '@/lib/firebase/services/user';
 import Link from 'next/link';
@@ -36,7 +36,7 @@ export default function StatsPage() {
         if (profile?.measurementSystem) setMeasurementSystem(profile.measurementSystem);
       }
 
-      const vehicles = await getAllVehicles();
+      const vehicles = await getPublicVehicles();
       
       if (vehicles.length === 0) {
         setStats({
@@ -118,6 +118,17 @@ export default function StatsPage() {
 
     } catch (error) {
       console.error("Error fetching stats:", error);
+      // Fallback if there are any firestore permission errors on other global queries
+      setStats({
+        totalVehicles: 0,
+        manualPercentage: 0,
+        autoPercentage: 0,
+        topMakes: [],
+        averageYear: new Date().getFullYear(),
+        yearDistribution: [],
+        communityAverageMpg: null,
+        communityCostPerMile: null
+      });
     }
     setLoading(false);
   };

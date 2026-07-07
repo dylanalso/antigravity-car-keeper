@@ -27,6 +27,9 @@ export default function ExplorePage() {
       getExplorePosts(50).then(data => {
         setPosts(data);
         setLoadingPosts(false);
+      }).catch(err => {
+        console.error("Error fetching explore posts:", err);
+        setLoadingPosts(false);
       });
       if (user) {
         getFollowing(user.uid).then(following => {
@@ -104,19 +107,26 @@ export default function ExplorePage() {
       <p style={{ color: 'var(--text-muted)', marginBottom: 'var(--space-6)' }}>Find other car enthusiasts to see what they're building.</p>
 
       <div className="glass-panel" style={{ marginBottom: 'var(--space-6)' }}>
-        <form onSubmit={handleSearch} style={{ display: 'flex', gap: 'var(--space-4)' }}>
-          <input 
-            type="text" 
-            className="input-field" 
-            placeholder="Search for users or vehicles..." 
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            style={{ flex: 1 }}
-          />
-          <button type="submit" className="btn-primary" disabled={searching || !query.trim()}>
-            {searching ? 'Searching...' : 'Search'}
-          </button>
-        </form>
+        {user ? (
+          <form onSubmit={handleSearch} style={{ display: 'flex', gap: 'var(--space-4)' }}>
+            <input 
+              type="text" 
+              className="input-field" 
+              placeholder="Search for users or vehicles..." 
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              style={{ flex: 1 }}
+            />
+            <button type="submit" className="btn-primary" disabled={searching || !query.trim()}>
+              {searching ? 'Searching...' : 'Search'}
+            </button>
+          </form>
+        ) : (
+          <div style={{ textAlign: 'center', padding: 'var(--space-4) 0' }}>
+            <h3 style={{ marginBottom: 'var(--space-2)' }}>Want to search for builders?</h3>
+            <p style={{ color: 'var(--text-secondary)' }}>Sign in to search for other users and view their garages.</p>
+          </div>
+        )}
       </div>
 
       <div>
