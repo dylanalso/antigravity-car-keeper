@@ -79,9 +79,23 @@ export const searchUsers = async (searchQuery: string): Promise<UserProfile[]> =
   );
   const snap2 = await getDocs(q2);
   const results2 = snap2.docs.map(doc => doc.data() as UserProfile);
+
+  // Capitalize the first letter for basic case-insensitive search support (e.g. "brycen" -> "Brycen")
+  const capitalizedSearchQuery = searchQuery.charAt(0).toUpperCase() + searchQuery.slice(1);
+  let results3: UserProfile[] = [];
+  
+  if (capitalizedSearchQuery !== searchQuery) {
+    const q3 = query(
+      usersRef, 
+      where('displayName', '>=', capitalizedSearchQuery),
+      where('displayName', '<=', capitalizedSearchQuery + '\uf8ff')
+    );
+    const snap3 = await getDocs(q3);
+    results3 = snap3.docs.map(doc => doc.data() as UserProfile);
+  }
   
   // Merge and deduplicate
-  const allResults = [...results, ...results2];
+  const allResults = [...results, ...results2, ...results3];
   const uniqueResults = Array.from(new Map(allResults.map(p => [p.uid, p])).values());
   
   return uniqueResults;

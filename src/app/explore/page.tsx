@@ -129,42 +129,42 @@ export default function ExplorePage() {
             <h3 style={{ marginBottom: 'var(--space-4)' }}>Users</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
               {results.map(profile => (
-                <div key={profile.uid} className="glass-panel animate-fade-in flex-between">
-                  <div style={{ display: 'flex', gap: 'var(--space-4)', alignItems: 'center' }}>
-                    {profile.photoURL ? (
-                      <img 
-                        src={profile.photoURL} 
-                        alt="Avatar" 
-                        style={{ width: '60px', height: '60px', borderRadius: '50%', objectFit: 'cover' }}
-                      />
-                    ) : (
-                      <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'var(--accent-gradient)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '1.25rem' }}>
-                        {profile.displayName?.charAt(0) || 'U'}
-                      </div>
-                    )}
-                    <div>
-                      <h3 style={{ margin: 0, fontSize: '1.25rem' }}>{profile.displayName || 'No Name'}</h3>
-                      {profile.username && <p style={{ margin: 0, color: 'var(--accent-color)', fontSize: '0.875rem' }}>@{profile.username}</p>}
-                      <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.875rem' }}>
-                        {profile.followersCount || 0} Followers &middot; {profile.followingCount || 0} Following
+                <div key={profile.uid} className="glass-panel animate-fade-in" style={{ display: 'flex', gap: 'var(--space-4)', alignItems: 'center' }}>
+                  {profile.photoURL ? (
+                    <img 
+                      src={profile.photoURL} 
+                      alt="Avatar" 
+                      style={{ width: '60px', height: '60px', minWidth: '60px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
+                    />
+                  ) : (
+                    <div style={{ width: '60px', height: '60px', minWidth: '60px', borderRadius: '50%', background: 'var(--accent-gradient)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '1.25rem', flexShrink: 0 }}>
+                      {profile.displayName?.charAt(0) || 'U'}
+                    </div>
+                  )}
+                  <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
+                    <div style={{ wordBreak: 'break-word', marginBottom: 'var(--space-2)' }}>
+                      <h3 style={{ margin: 0, fontSize: '1.25rem', lineHeight: 1.2 }}>{profile.displayName || 'No Name'}</h3>
+                      {profile.username && <p style={{ margin: 0, marginTop: '4px', color: 'var(--accent-color)', fontSize: '0.875rem' }}>@{profile.username}</p>}
+                      <p style={{ margin: 0, marginTop: '4px', color: 'var(--text-muted)', fontSize: '0.875rem' }}>
+                        {profile.followersCount || 0} Followers
                       </p>
                     </div>
-                  </div>
-                  
-                  <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
-                    {user && (
-                      <button 
-                        className="btn-secondary" 
-                        style={{ padding: 'var(--space-2) var(--space-4)' }}
-                        onClick={() => handleFollowToggle(profile.uid)}
-                        disabled={followLoading[profile.uid]}
-                      >
-                        {followLoading[profile.uid] ? '...' : (followingSet.has(profile.uid) ? 'Following' : 'Follow')}
-                      </button>
-                    )}
-                    <Link href={`/profile/${profile.uid}`}>
-                      <button className="btn-primary" style={{ padding: 'var(--space-2) var(--space-4)' }}>View</button>
-                    </Link>
+                    
+                    <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
+                      {user && (
+                        <button 
+                          className="btn-secondary" 
+                          style={{ padding: 'var(--space-2) var(--space-4)' }}
+                          onClick={() => handleFollowToggle(profile.uid)}
+                          disabled={followLoading[profile.uid]}
+                        >
+                          {followLoading[profile.uid] ? '...' : (followingSet.has(profile.uid) ? 'Following' : 'Follow')}
+                        </button>
+                      )}
+                      <Link href={`/profile/${profile.uid}`}>
+                        <button className="btn-primary" style={{ padding: 'var(--space-2) var(--space-4)' }}>View</button>
+                      </Link>
+                    </div>
                   </div>
                 </div>
               ))}

@@ -5,6 +5,7 @@ import { getAllVehicles, Vehicle } from '@/lib/firebase/services/vehicle';
 import { useAuth } from '@/context/AuthContext';
 import { getUserProfile } from '@/lib/firebase/services/user';
 import Link from 'next/link';
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 
 interface Stats {
   totalVehicles: number;
@@ -12,6 +13,7 @@ interface Stats {
   autoPercentage: number;
   topMakes: { name: string; count: number }[];
   averageYear: number;
+  yearDistribution: { year: string; count: number }[];
   communityAverageMpg: number | null;
   communityCostPerMile: number | null;
 }
@@ -43,6 +45,7 @@ export default function StatsPage() {
           autoPercentage: 0,
           topMakes: [],
           averageYear: new Date().getFullYear(),
+          yearDistribution: [],
           communityAverageMpg: null,
           communityCostPerMile: null
         });
@@ -62,6 +65,8 @@ export default function StatsPage() {
       const makeCounts: Record<string, number> = {};
       let totalYear = 0;
       
+      const yearCounts: Record<number, number> = {};
+      
       let mpgSum = 0;
       let mpgCount = 0;
       let costSum = 0;
@@ -71,6 +76,7 @@ export default function StatsPage() {
         const make = v.make.trim().toUpperCase();
         makeCounts[make] = (makeCounts[make] || 0) + 1;
         totalYear += v.year;
+        yearCounts[v.year] = (yearCounts[v.year] || 0) + 1;
 
         if (v.averageMpg !== undefined && v.averageMpg > 0) {
           mpgSum += v.averageMpg;
@@ -88,6 +94,13 @@ export default function StatsPage() {
         .slice(0, 5); // top 5
 
       const averageYear = Math.round(totalYear / totalVehicles);
+
+      const minYear = Math.min(...Object.keys(yearCounts).map(Number));
+      const maxYear = Math.max(...Object.keys(yearCounts).map(Number));
+      const yearDistribution = [];
+      for (let y = minYear; y <= maxYear; y++) {
+        yearDistribution.push({ year: y.toString(), count: yearCounts[y] || 0 });
+      }
       
       const communityAverageMpg = mpgCount > 0 ? mpgSum / mpgCount : null;
       const communityCostPerMile = costCount > 0 ? costSum / costCount : null;
@@ -98,6 +111,7 @@ export default function StatsPage() {
         autoPercentage,
         topMakes,
         averageYear,
+        yearDistribution,
         communityAverageMpg,
         communityCostPerMile
       });
@@ -135,12 +149,55 @@ export default function StatsPage() {
             <span style={{ color: 'var(--text-muted)', fontWeight: 500, marginTop: 'var(--space-2)' }}>Total Vehicles Registered</span>
           </div>
 
-          {/* Average Year */}
-          <div className="glass-panel animate-fade-in flex-center" style={{ flexDirection: 'column', padding: 'var(--space-6)' }}>
-            <span style={{ fontSize: '3rem', fontWeight: 'bold', color: 'var(--text-primary)' }}>
-              {stats?.averageYear}
-            </span>
-            <span style={{ color: 'var(--text-muted)', fontWeight: 500, marginTop: 'var(--space-2)' }}>Average Vehicle Year</span>
+          {/* Average Year Graph */}
+          <div className="glass-panel animate-fade-in flex-center" style={{ flexDirection: 'column', padding: 'var(--space-6)', gridColumn: '1 / -1' }}>
+            <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-4)' }}>
+              <h2 style={{ margin: 0 }}>Vehicle Age Distribution</h2>
+              <span style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--accent-primary)' }}>Avg: {stats?.averageYear}</span>
+            </div>
+            {stats?.yearDistribution.length ? (
+              <div style={{ width: '100%', height: '250px' }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={stats.yearDistribution} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                    <defs>
+                      <linearGradient id="colorCount" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="var(--accent-primary)" stopOpacity={0.8}/>
+                        <stop offset="95%" stopColor="var(--accent-primary)" stopOpacity={0}/>
+                      </linearGradient>
+                    </defs>
+                    <XAxis 
+                      dataKey="year" 
+                      tick={{ fill: 'var(--text-muted)' }} 
+                      tickLine={false} 
+                      axisLine={false} 
+                      minTickGap={30}
+                    />
+                    <YAxis 
+                      allowDecimals={false} 
+                      tick={{ fill: 'var(--text-muted)' }} 
+                      tickLine={false} 
+                      axisLine={false} 
+                    />
+                    <Tooltip 
+                      contentStyle={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-light)', borderRadius: 'var(--radius-md)' }} 
+                      itemStyle={{ color: 'var(--text-primary)' }}
+                      labelStyle={{ color: 'var(--text-muted)', fontWeight: 'bold', marginBottom: '4px' }}
+                      formatter={(value: number) => [value, 'Vehicles']}
+                    />
+                    <Area 
+                      type="monotone" 
+                      dataKey="count" 
+                      stroke="var(--accent-primary)" 
+                      strokeWidth={3} 
+                      fillOpacity={1} 
+                      fill="url(#colorCount)" 
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+            ) : (
+              <p style={{ color: 'var(--text-muted)' }}>Not enough data to display graph.</p>
+            )}
           </div>
 
           {/* Community Cost & Fuel Stats */}
